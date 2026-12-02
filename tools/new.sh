@@ -1,30 +1,27 @@
 #!/bin/bash
+# Create solution files from the template.
+#   new.sh a b c        -> a.cpp b.cpp c.cpp
+#   new.sh a.cpp        -> a.cpp
+# Existing files are never overwritten.
 
-# 1. Define where your template file lives
-# Change "template.cpp" to whatever your actual template file is named
-TEMPLATE_FILE="$HOME/maratona/resources/bash/template.cpp"
+TEMPLATE_FILE="$(dirname "$(readlink -f "$0")")/template.cpp"
 
-# 2. Check if the user provided a name for the new file
-if [ -z "$1" ]; then
-  echo "Usage: $0 <new_file_name>"
+if [ "$#" -eq 0 ]; then
+  echo "Usage: $0 <name> [name...]"
   exit 1
 fi
 
-TARGET_FILE="$1"
-
-# 3. Check if the template actually exists
 if [ ! -f "$TEMPLATE_FILE" ]; then
-  echo "Error: Template not found at $TEMPLATE_FILE"
+  echo "Error: template not found at $TEMPLATE_FILE"
   exit 1
 fi
 
-# 4. Safety check: Prevent overwriting an existing file
-if [ -f "$TARGET_FILE" ]; then
-  echo "Error: '$TARGET_FILE' already exists! Aborting."
-  exit 1
-fi
-
-# 5. Perform the copy operation
-cp "$TEMPLATE_FILE" "$TARGET_FILE"
-
-echo "Success! Created '$TARGET_FILE' from template."
+for name in "$@"; do
+  target="${name%.cpp}.cpp"
+  if [ -f "$target" ]; then
+    echo "Skipped '$target': already exists."
+  else
+    cp "$TEMPLATE_FILE" "$target"
+    echo "Created '$target'."
+  fi
+done

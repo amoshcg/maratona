@@ -1,9 +1,23 @@
-gym/icpc/brasil2026/teste.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/textao.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/texto.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/algoritmo_huffman.zip
-VsCodeProjects/Huffman Coding/Huffman Coding/textinho.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/todos.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/diccionario.txt
-VsCodeProjects/Huffman Coding/Huffman Coding/diccionario.bin
+# Linux binaries have no extension, so in solution folders ignore
+# every file without a "." in its name (a, b, test, ...).
+/contests/**
+!/contests/**/
+!/contests/**/*.*
+/training/**
+!/training/**/
+!/training/**/*.*
+/notebook/**
+!/notebook/**/
+!/notebook/**/*.*
+/scratch/**
+!/scratch/**/
+!/scratch/**/*.*
+
+# Local scratch inputs
+teste.txt
+
+# Compiled programs (after the rules above so they win)
 *.out
+*.exe
+*.o
+tools/math/.bin/

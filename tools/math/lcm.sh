@@ -1,14 +1,5 @@
 #!/bin/bash
-
-if [ "$#" -ne 2 ]; then
-	echo "Forneça dois números inteiros"
-	exit 1
-fi
-
-echo "$1 $2" > aux.txt
-
+# lcm.sh a b
+if [ "$#" -ne 2 ]; then echo "Usage: $0 <a> <b>"; exit 1; fi
 echo -n "lcm($1, $2) = "
-
-~/maratona/resources/bash/lcm < aux.txt
-
-rm aux.txt
+exec "$(dirname "$(readlink -f "$0")")/run.sh" lcm "$@"

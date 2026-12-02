@@ -1,14 +1,5 @@
 #!/bin/bash
-
-if [ "$#" -ne 1 ]; then
-	echo "Forneça um número inteiro"
-	exit 1
-fi
-
-echo "$1" > aux.txt
-
+# divisors.sh n
+if [ "$#" -ne 1 ]; then echo "Usage: $0 <n>"; exit 1; fi
 echo -n "divisors($1) = "
-
-~/maratona/resources/bash/divisors < aux.txt
-
-rm aux.txt
+exec "$(dirname "$(readlink -f "$0")")/run.sh" divisors "$1"
