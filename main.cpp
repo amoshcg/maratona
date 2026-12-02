@@ -109,3 +109,5 @@ signed main(){
 	cout << ans.size() << endl;
 	return 0;
 }
+
+// Busca binaria no tamanho do valor???
