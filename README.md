@@ -12,7 +12,7 @@ Competitive programming: solutions, training and my algorithm notebook.
 | `training/` | Topic practice: USACO guide, CSES, segment trees, DP, ... |
 | `scratch/` | Unsorted experiments: review and move or delete |
 
-All names are kebab-case: `round-1096-div3`, `brasil-2026`, `2026-prelims`.
+Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); `.cpp` files use snake_case (`coin_combinations_ii.cpp`).
 
 Solutions are usually `a.cpp`, `b.cpp`, ... inside the contest folder. A problem worth reviewing later gets its own folder:
 

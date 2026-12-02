@@ -24,10 +24,10 @@ Keep the code short and contest-ready: no I/O templates or `main` (or a tiny `ma
 | Folder | Files |
 |---|---|
 | `graph/` | `kahn.cpp`, `dijkstra.cpp` |
-| `strings/` | `hashing.cpp`, `manacher.cpp`, `split-sentence.cpp` |
-| `math/` | `binary-exponentiation.cpp`, `matrix-exponentiation.cpp`, `factorization.cpp`, `mod-inverse-combinations.cpp`, `xor-properties.txt` |
+| `strings/` | `hashing.cpp`, `manacher.cpp`, `split_sentence.cpp` |
+| `math/` | `binary_exponentiation.cpp`, `matrix_exponentiation.cpp`, `factorization.cpp`, `mod_inverse_combinations.cpp`, `xor-properties.txt` |
 | `geometry/` | `definitions.cpp` |
-| `misc/` | `kadane.cpp`, `coordinate-compression.cpp` |
+| `misc/` | `kadane.cpp`, `coordinate_compression.cpp` |
 | | `pitfalls.txt`: common bugs (binary search bounds, lazy propagation, floating point) |
 
 `kahn.cpp` already follows the format; the other files still need their header and some still have a `main` from when they were written.
