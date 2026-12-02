@@ -25,7 +25,7 @@ Keep the code short and contest-ready: no I/O templates or `main` (or a tiny `ma
 |---|---|
 | `graph/` | `kahn.cpp`, `dijkstra.cpp` |
 | `strings/` | `hashing.cpp`, `manacher.cpp`, `split_sentence.cpp` |
-| `math/` | `binary_exponentiation.cpp`, `matrix_exponentiation.cpp`, `factorization.cpp`, `mod_inverse_combinations.cpp`, `xor-properties.txt` |
+| `math/` | `binary_exponentiation.cpp`, `matrix_exponentiation.cpp`, `factorization.cpp`, `mod_inverse_combinations.cpp`, `xor_properties.txt` |
 | `geometry/` | `definitions.cpp` |
 | `misc/` | `kadane.cpp`, `coordinate_compression.cpp` |
 | | `pitfalls.txt`: common bugs (binary search bounds, lazy propagation, floating point) |
