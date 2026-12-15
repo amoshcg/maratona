@@ -22,7 +22,17 @@ if [ -f "$OUTPUT_BINARY" ] && [ ! "$SOURCE_FILE" -nt "$OUTPUT_BINARY" ]; then
 fi
 
 CXX="g++"
-CXXFLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -g -Wall -Wshadow -std=c++23 -Wno-unused-result -Wno-sign-compare -Wno-char-subscripts"
+CXXFLAGS="-g -Wall -Wshadow -std=c++23 -Wno-unused-result -Wno-sign-compare -Wno-char-subscripts"
+SANITIZERS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+
+# Use the sanitizers only if their libraries are installed (libasan/libubsan).
+# Checked by building an empty program, since the libraries live in different
+# folders on each distro (/usr/lib64 on Fedora, /usr/lib/x86_64-linux-gnu on Ubuntu).
+if echo 'int main() {}' | $CXX $SANITIZERS -x c++ - -o /dev/null 2> /dev/null; then
+  CXXFLAGS="$SANITIZERS $CXXFLAGS"
+else
+  echo "Warning: sanitizer libraries not found, compiling without -fsanitize."
+fi
 
 echo "Compiling $SOURCE_FILE..."
 if $CXX $CXXFLAGS "$SOURCE_FILE" -o "$OUTPUT_BINARY"; then
