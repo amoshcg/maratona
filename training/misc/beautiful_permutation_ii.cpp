@@ -1,0 +1,1 @@
+../usaco/bronze/complete-rec/beautiful_permutation_ii.cpp

@@ -1,0 +1,1 @@
+../usaco/gold/PURS/pyramid_array.cpp

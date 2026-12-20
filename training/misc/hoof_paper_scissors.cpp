@@ -1,0 +1,1 @@
+../usaco/gold/intro-dp/hoof_paper_scissors.cpp

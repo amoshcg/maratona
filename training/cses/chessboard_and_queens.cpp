@@ -1,0 +1,1 @@
+../usaco/bronze/complete-rec/chessboard_and_queens.cpp

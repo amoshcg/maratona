@@ -1,0 +1,1 @@
+../usaco/plat/sqrt/d_query.cpp

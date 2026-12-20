@@ -1,0 +1,1 @@
+../usaco/gold/PURS/dynamic_range_minimum_queries.cpp

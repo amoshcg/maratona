@@ -1,0 +1,1 @@
+../usaco/bronze/complete-rec/three_logos.cpp
