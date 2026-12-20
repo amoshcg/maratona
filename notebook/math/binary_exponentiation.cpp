@@ -1,23 +1,26 @@
+/**
+ * Binary exponentiation (a^b mod MOD)
+ *
+ * Use:   powers with huge exponents; modular inverse with a prime MOD
+ *        (a^(MOD-2), Fermat).
+ * Note:  reduce a mod MOD first; products fit in long long only while
+ *        MOD < ~3·10^9.
+ * Time:  O(log b)
+ * Seen:  contests/mu/2026/d.cpp, contests/mu/2026/e.cpp
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
+using ll = long long;
+const ll MOD = 1e9 + 7;
 
-const int MOD = 1e9 + 7;
-
-int binary_exponentiation(int a, int b){
-	int result = 1;
-	while (b){
-		if (b&1) result = (result * a) % MOD;
-		a = (a * a) % MOD;
-		b >>= 1;
-	}
-	return result;
-}
-
-signed main(){
-	int a, b;
-	cin >> a >> b;
-	cout << binary_exponentiation(a, b) << endl;
-	return 0;
+ll binpow(ll a, ll b) {
+    ll result = 1;
+    a %= MOD;
+    while (b) {
+        if (b & 1) result = result * a % MOD;
+        a = a * a % MOD;
+        b >>= 1;
+    }
+    return result;
 }

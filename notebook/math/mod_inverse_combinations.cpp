@@ -1,46 +1,40 @@
+/**
+ * Factorials, modular inverses and binomial coefficients (prime MOD)
+ *
+ * Use:   C(a, b) mod p in O(1) after O(MAX) precomputation; call build()
+ *        once at the start of main.
+ * Note:  inv(x) = x^(MOD-2) (Fermat) needs MOD prime and x not multiple of
+ *        MOD. inv_fat is filled backwards from inv(fat[MAX-1]) with a single
+ *        exponentiation.
+ * Time:  O(MAX) build, O(1) per C, O(log MOD) per inv
+ * Seen:  contests/mu/2026/d.cpp
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
+using ll = long long;
+const ll MOD = 1e9 + 7;
+const int MAX = 1e6 + 1;
+ll fat[MAX], inv_fat[MAX];
 
-const int MAX = 1e6+1, MOD = 1e9 + 7;
-
-int fat[MAX], invfat[MAX];
-
-int fastExpo(int base, int exp) {
-    int res = 1;
-    while(exp) {
-        if (exp & 1) res = res * base % MOD;
-        base = base * base % MOD;
-        exp >>= 1;
-    }
-    return res % MOD;
+ll binpow(ll b, ll e) {
+    ll r = 1;
+    b %= MOD;
+    for (; e; e >>= 1, b = b * b % MOD)
+        if (e & 1) r = r * b % MOD;
+    return r;
 }
 
-int modinv(int n) {
-    return fastExpo(n, MOD - 2);
-}
+ll inv(ll x) { return binpow(x, MOD - 2); }
 
-void build(){
+void build() {
     fat[0] = 1;
-    for (int i = 1; i < MAX; i++) fat[i] = (fat[i-1] * i) % MOD;
-    invfat[MAX-1] = modinv(fat[MAX-1]);
-    for (int i = MAX - 2; i >= 0; i--) invfat[i] = (invfat[i+1] * (i+1)) % MOD;
+    for (int i = 1; i < MAX; i++) fat[i] = fat[i - 1] * i % MOD;
+    inv_fat[MAX - 1] = inv(fat[MAX - 1]);
+    for (int i = MAX - 2; i >= 0; i--) inv_fat[i] = inv_fat[i + 1] * (i + 1) % MOD;
 }
 
-int comb(int a, int b){
-    if (b > a || a < 0 || b < 0) return 0;
-    return (((fat[a] * invfat[b]) % MOD) * invfat[a-b]) % MOD;
-}
-
-signed main(){
-	build();
-	int n;
-	cin >> n;
-
-	for(int i = 0; i < n; i++){
-		int a, b;
-		cin >> a >> b;
-		cout << comb(a, b) << endl;
-	}
+ll C(int a, int b) {
+    if (b < 0 || b > a) return 0;
+    return fat[a] * inv_fat[b] % MOD * inv_fat[a - b] % MOD;
 }

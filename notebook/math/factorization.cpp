@@ -1,46 +1,40 @@
+/**
+ * Trial division: prime factors, divisors, gcd, lcm
+ *
+ * Use:   factor(n) = prime factors with repetition (12 -> 2 2 3);
+ *        divisors(n) = all divisors, sorted.
+ * Note:  only up to n ~ 10^12 (sqrt(n) loop). For many queries up to 10^7,
+ *        use a sieve with the smallest prime factor instead.
+ *        lcm divides before multiplying to avoid overflow.
+ * Time:  O(sqrt(n))
+ * Seen:  -
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-vector<int> factor(int n){
-	vector<int> v;
-	for(int i = 2; i * i <= n; i++){
-		while(n % i == 0){
-			n /= i;
-			v.push_back(i);
-		}
-	}
-	if(n != 1) v.push_back(aux);
-	return v;
+using ll = long long;
+
+vector<ll> factor(ll n) {
+    vector<ll> f;
+    for (ll i = 2; i * i <= n; i++)
+        while (n % i == 0) {
+            f.push_back(i);
+            n /= i;
+        }
+    if (n != 1) f.push_back(n);  // what is left is a prime
+    return f;
 }
 
-vector<int> divisors(int n){
-	vector<int> v;
-	for(int i = 1; i * i <= n; i++){
-		if(n % i == 0) {
-			v.push_back(i);
-			if (n / i != i) {
-                		v.push_back(n / i);
-            		}
-		}
-	}
-	sort(v.begin(), v.end());
-	return v;
+vector<ll> divisors(ll n) {
+    vector<ll> d;
+    for (ll i = 1; i * i <= n; i++)
+        if (n % i == 0) {
+            d.push_back(i);
+            if (n / i != i) d.push_back(n / i);
+        }
+    sort(d.begin(), d.end());
+    return d;
 }
 
-int gcd(int a, int b){
-	if(b == 0) return a;
-	return gcd(b, a % b);
-}
-
-int lcm(int a, int b){
-	return (a / gcd(a, b)) * b;
-}
-
-int main(){
-	int a, b;
-	cin >> a >> b;
-	for(auto &f:factor(a)) cout << f << " ";
-	cout << endl;
-	// cout << gcd(a, b) << " " << lcm(a, b) << endl;
-	return 0;
-}
+ll gcd_(ll a, ll b) { return b == 0 ? a : gcd_(b, a % b); }
+ll lcm_(ll a, ll b) { return a / gcd_(a, b) * b; }

@@ -1,7 +1,15 @@
+/**
+ * 2D point with vector operations
+ *
+ * Use:   base for geometry problems: +, -, scalar * and /, dot product,
+ *        squared norm, length, projection of b on a, angle between vectors.
+ * Note:  `tipo` is int; switch to long long or long double as needed.
+ *        proj/angle divide by abs(a): undefined for the zero vector.
+ * Time:  O(1) per operation
+ * Seen:  -
+ */
 #include <bits/stdc++.h>
 using namespace std;
-
-// Linear Operations
 
 typedef int tipo;
 
@@ -61,10 +69,4 @@ double proj(Ponto a, Ponto b){
 
 double angle(Ponto a, Ponto b){
     return acos(dot(a,b) / abs(a) / abs(b));
-}
-
-int main(){
-    Ponto ponto;
-    cin >> ponto.x >> ponto.y;
-    cout << ponto.x << " " << ponto.y;
 }

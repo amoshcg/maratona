@@ -1,3 +1,18 @@
+/**
+ * Manacher (all palindromes in O(n))
+ *
+ * Use:   manacher_odd(s)[i] = radius of the longest odd palindrome centered
+ *        at i (length 2·r - 1). manacher(s) works on s with '#' between
+ *        letters, so it covers even palindromes too: for s of length n it
+ *        returns 2n - 1 values; position 2i is centered at s[i], position
+ *        2i + 1 between s[i] and s[i+1], and value - 1 is the palindrome
+ *        length.
+ * Note:  the sentinels '$' and '^' stop the expansion at the borders; they
+ *        must not appear in s. manacher_odd_trivial is the O(n²) version to
+ *        test against.
+ * Time:  O(n)
+ * Seen:  -
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -5,86 +20,27 @@ vector<int> manacher_odd_trivial(string s) {
     int n = s.size();
     s = "$" + s + "^";
     vector<int> p(n + 2);
-    for(int i = 1; i <= n; i++) {
-        while(s[i - p[i]] == s[i + p[i]]) {
-            p[i]++;
-        }
-    }
-    return vector<int>(begin(p) + 1, end(p) - 1);
+    for (int i = 1; i <= n; i++)
+        while (s[i - p[i]] == s[i + p[i]]) p[i]++;
+    return vector<int>(p.begin() + 1, p.end() - 1);
 }
 
 vector<int> manacher_odd(string s) {
     int n = s.size();
     s = "$" + s + "^";
     vector<int> p(n + 2);
-    int l = 0, r = 1;
-    for(int i = 1; i <= n; i++) {
-        if(i <= r) {
-            p[i] = min(r - i, p[l + (r - i)]);
-        }
-        while(s[i - p[i]] == s[i + p[i]]) {
-            p[i]++;
-        }
-        if(i + p[i] > r) {
-            l = i - p[i], r = i + p[i];
-        }
+    int l = 0, r = 1;  // rightmost palindrome found: (l, r)
+    for (int i = 1; i <= n; i++) {
+        if (i <= r) p[i] = min(r - i, p[l + (r - i)]);  // mirror inside (l, r)
+        while (s[i - p[i]] == s[i + p[i]]) p[i]++;
+        if (i + p[i] > r) l = i - p[i], r = i + p[i];
     }
-    return vector<int>(begin(p) + 1, end(p) - 1);
+    return vector<int>(p.begin() + 1, p.end() - 1);
 }
 
-vector<int> manacher(string s) {
+vector<int> manacher(const string& s) {
     string t;
-    for(auto c: s) {
-        t += string("#") + c;
-    }
+    for (char c : s) t += string("#") + c;
     auto res = manacher_odd(t + "#");
-    return vector<int>(begin(res) + 1, end(res) - 1);
-}
-
-int mex(vector<int> a){
-	int n = a.size();
-	for(int i = 0; i < n; i++){
-		while(a[i] >= 0 && a[i] < n && a[a[i]] != a[i]){
-			swap(a[i],a[a[i]]);
-		}
-	}
-	for(int i = 0; i < n; i++){
-		if(a[i] != i){
-			return i;
-		}
-	}
-	return n;
-}
-
-int main(){
-    int t;
-    cin >> t;
-    while(t--){
-        int n;
-        cin >> n;
-        n = 2*n;
-        vector<int> v(n + 2);
-        v[0] = -1;
-        v[n+1] = -2;
-
-        
-
-
-        for(int i = 1; i <= n; i++){
-            cin >> v[i];
-        }
-
-        int ans = 0;
-        vector<int> count(n + 2);
-        for(int i = 1; i < n; i++){
-            vector<int> aux;
-            while(v[i + count[i]] == v[i - count[i]]){
-                aux.push_back(v[i + count[i]]);
-                count[i]++;
-            }
-
-            ans = max(ans, mex(aux));
-        }
-        cout << ans << endl;
-    }
+    return vector<int>(res.begin() + 1, res.end() - 1);
 }

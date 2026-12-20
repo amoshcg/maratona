@@ -1,59 +1,41 @@
+/**
+ * Matrix exponentiation (mod MOD)
+ *
+ * Use:   linear recurrences with huge n: write the transition as a matrix T
+ *        and compute T^n · initial vector (Fibonacci: T = {{1,1},{1,0}}).
+ *        Also counts walks of length n in a graph (adjacency matrix ^ n).
+ * Note:  k × k matrix: each multiplication is O(k³).
+ * Time:  O(k³ log n)
+ * Seen:  training/segment-tree/cryptography.cpp (2×2 matrix products)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
-
-int MOD = 1e9 + 7;
-
-typedef vector<vector<int>> Matrix;
+using ll = long long;
+const ll MOD = 1e9 + 7;
+using Matrix = vector<vector<ll>>;
 
 Matrix multiply(const Matrix& A, const Matrix& B) {
     int n = A.size();
-    Matrix res(n, vector<long long>(n, 0));
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-            for (int k = 0; k < n; k++) {
-                res[i][j] = (res[i][j] + A[i][k] * B[k][j]) % MOD;
-            }
-        }
-    }
-    return res;
+    Matrix C(n, vector<ll>(n, 0));
+    for (int i = 0; i < n; i++)
+        for (int k = 0; k < n; k++)
+            for (int j = 0; j < n; j++) C[i][j] = (C[i][j] + A[i][k] * B[k][j]) % MOD;
+    return C;
 }
 
-Matrix power(Matrix A, long long p) {
-    int n = A.size();
-    Matrix res(n, vector<long long>(n, 0));
-    
-    // Initialize res as Identity Matrix
-    for (int i = 0; i < n; i++) res[i][i] = 1;
+Matrix identity_matrix(int n) {
+    Matrix I(n, vector<ll>(n, 0));
+    for (int i = 0; i < n; i++) I[i][i] = 1;
+    return I;
+}
 
-    while (p > 0) {
-        if (p & 1) res = multiply(res, A);
+Matrix matpow(Matrix A, ll e) {
+    Matrix R = identity_matrix(A.size());
+    while (e) {
+        if (e & 1) R = multiply(R, A);
         A = multiply(A, A);
-        p >>= 1;
+        e >>= 1;
     }
-    return res;
-}
-
-int recurrence(int a, int b, int n){
-
-	if (n == 0) return a;
-	if (n == 1) return b;
-	
-	Matrix M = {{1,1},{1,0}};
-
-	Matrix ans = power(M, n - 1);
-
-	int result = (ans[0][0] * b + ans[0][1] * a) % MOD;
-
-	return result;
-}
-
-signed main(){
-	int a, b, n;
-	cin >> n >> a >> b;
-	if(n % 2 == 1) cout << "Samuell" << endl;
-	else cout << "Lleumas" << endl;
-	cout << recurrence(a, b, n - 1) << endl;
-	return 0;
+    return R;
 }

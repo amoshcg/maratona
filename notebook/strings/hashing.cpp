@@ -1,3 +1,13 @@
+/**
+ * Polynomial string hashing (mod 2^61 - 1, random base)
+ *
+ * Use:   compare substrings in O(1) after O(n) preprocessing:
+ *        StringHash h(s); h.get_hash(l, r) is the hash of s[l..r] (inclusive).
+ * Note:  the random base (chosen at startup) avoids anti-hash tests.
+ *        Products use __int128 to avoid overflow.
+ * Time:  O(n) build, O(1) per query
+ * Seen:  usaco/gold/hashing/searching_for_strings.cpp
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -5,14 +15,9 @@ using ll = long long;
 
 class StringHash {
   private:
-	// change M and B if you want
 	static const ll M = (1LL << 61) - 1;
 	static const ll B;
-
-	// pow[i] contains B^i % M
 	static vector<ll> pow;
-
-	// p_hash[i] is the hash of the first i characters of the given string
 	vector<ll> p_hash;
 
 	__int128 mul(ll a, ll b) { return (__int128)a * b; }

@@ -1,11 +1,15 @@
+/**
+ * Read a full line and split it into words
+ *
+ * Use:   input with spaces: read_line() with getline, split_sentence(s)
+ *        splits on single spaces.
+ * Note:  after cin >> x, call cin.ignore() before getline to skip the '\n'.
+ *        Consecutive spaces produce empty words.
+ * Time:  O(|s|)
+ * Seen:  -
+ */
 #include <bits/stdc++.h>
 using namespace std;
-
-// 	Se tiver lido alguma coisa antes com o cin
-// 	É necessario limpar o buffer com cin.ignore();
-// 	Exemplo:
-// 		cin >> n; // Deixa o '\n' no buffer
-// 		cin.ignore(); // Ignora esse '\n'
 
 string read_line(){
 	string s;
