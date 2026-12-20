@@ -24,6 +24,22 @@ contests/bapc/2026-prelims/i-irritating-interruption/
 └── samples/       1.in, 1.ans, ...
 ```
 
+The folder sits where the single file would have been (`i.cpp` → `i-irritating-interruption/`), and the other problems of that contest or module stay as plain files next to it.
+
+### USACO Guide
+
+Path: `training/usaco/<division>/<module>/`, where `<module>` is the last part of the module's URL:
+
+```
+https://usaco.guide/bronze/intro-complete  →  training/usaco/bronze/intro-complete/
+```
+
+Rename an existing module folder instead of creating a second one for the same module. A problem goes in the module where the guide lists it, even when it is from another division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). If the Bronze and Silver versions of a problem are in the same module, keep one solution, since the Silver one also solves Bronze.
+
+### Testing
+
+`test.sh` feeds the input through stdin, so a USACO solution that calls `file("name")` reads `name.in` instead and can't be checked this way. Keep the `file(...)` line commented while testing and uncomment it to submit.
+
 ## Tools
 
 Add the tools to your `PATH` once (in `~/.bashrc`):
