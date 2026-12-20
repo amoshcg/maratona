@@ -1,68 +1,30 @@
+/*
+ * Maximum Subarray Sum — CSES 1643
+ * https://cses.fi/problemset/task/1643
+ *
+ * Problema: dado um vetor de n inteiros (podem ser negativos), achar a maior
+ * soma de um subvetor contíguo não vazio.
+ *
+ * Ideia (Kadane): atual = melhor soma de um subvetor que termina em i. Se
+ * atual ficaria <= 0, é melhor recomeçar do zero. Se todos os números forem
+ * negativos, a resposta é o maior deles.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    int n;
+    cin >> n;
+    vector<long long> v(n);
+    for (auto& x : v) cin >> x;
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-
-signed main(){
-	fastio;
-	int n;
-	cin >> n;
-	vector<int> v(n);
-	cin >> v;
-	int ans = 0;
-	int curr = 0;
-	for(int i = 0; i < n; i++){
-		if(curr + v[i] > 0) curr += v[i];
-		else curr = 0;
-		ans = max(curr, ans);
-	}
-
-	if(ans == 0){
-		int bruh = -1e9;
-		for(int i = 0; i < n; i++){
-			bruh = max(bruh, v[i]);
-		}
-		ans = bruh;
-	}
-
-	cout << ans << endl;
-	return 0;
+    long long ans = 0, atual = 0;
+    for (long long x : v) {
+        atual = max(0LL, atual + x);
+        ans = max(ans, atual);
+    }
+    if (ans == 0) ans = *max_element(v.begin(), v.end());  // todos <= 0
+    cout << ans << "\n";
 }

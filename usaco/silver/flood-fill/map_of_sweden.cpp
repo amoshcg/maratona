@@ -1,79 +1,74 @@
+/*
+ * Map of Sweden (Sverigekartan) — Kattis
+ * https://open.kattis.com/problems/sverigekartan
+ *
+ * Problema: grade R × C (até 500 × 500) de terra '#', água '.' e Estocolmo
+ * 'S'. Contar as células de terra ligadas a Estocolmo (4 direções). Depois,
+ * U <= 10^5 vezes uma célula de água vira terra: imprimir a contagem de novo.
+ *
+ * Ideia: flood fill a partir de S, marcando visitados. Numa atualização, se a
+ * nova terra encosta numa célula já visitada, ela passou a fazer parte da
+ * região: continua o flood fill a partir dela (só as células novas são
+ * visitadas). Cada célula é visitada no máximo uma vez no total.
+ *
+ * Complexidade: O(R·C + U)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-void setIO(string s){
-    freopen((s + ".in").c_str(), "r", stdin);
-    freopen((s + ".out").c_str(), "w", stdout);
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-signed main(){
-    cin.tie(0);
-    cin.sync_with_stdio(0);
     int r, c, u;
     cin >> r >> c >> u;
-    vector<vector<char>> image(r, vector<char>(c));
-    pair<int,int> stockholm;
-    for(int i = 0; i < r; i++){
-        for(int j = 0; j < c; j++){
-            cin >> image[i][j];
-            if(image[i][j] == 'S') stockholm = {i, j};
-        }
+    vector<string> mapa(r);
+    int sx = 0, sy = 0;
+    for (int i = 0; i < r; i++) {
+        cin >> mapa[i];
+        for (int j = 0; j < c; j++)
+            if (mapa[i][j] == 'S') sx = i, sy = j;
     }
 
-    vector<int> dx = {-1, 1, 0, 0}, dy = {0, 0, -1, 1};
-    vector<vector<bool>> visited(r, vector<bool>(c));
-
-    auto valid = [&](int x, int y){
-        if(x >= r || x < 0) return false;
-        if(y >= c || y < 0) return false;
-        if(image[x][y] == '.') return false;
-        return true;
+    const int dx[] = {-1, 1, 0, 0}, dy[] = {0, 0, -1, 1};
+    vector<vector<bool>> visitado(r, vector<bool>(c, false));
+    auto terra = [&](int x, int y) {
+        return 0 <= x && x < r && 0 <= y && y < c && mapa[x][y] != '.';
     };
 
-    int land = 0;
-    auto dfs = [&](int a, int b){
-        stack<pair<int,int>> stk;
-        stk.push({a, b});
-        visited[a][b] = true;
-        while(!stk.empty()){
-            int x = stk.top().first;
-            int y = stk.top().second;
-            stk.pop();
-
-            land++;
-
-            for(int i = 0; i < 4; i++){
-
-                if(!valid(x + dx[i], y + dy[i])) continue;
-                if(visited[x + dx[i]][y + dy[i]]) continue;
-
-                stk.push({x + dx[i], y + dy[i]});
-                visited[x + dx[i]][y + dy[i]] = true;
+    int area = 0;
+    auto flood = [&](int x0, int y0) {  // DFS com pilha explícita
+        stack<pair<int, int>> pilha;
+        pilha.push({x0, y0});
+        visitado[x0][y0] = true;
+        while (!pilha.empty()) {
+            auto [x, y] = pilha.top();
+            pilha.pop();
+            area++;
+            for (int d = 0; d < 4; d++) {
+                int nx = x + dx[d], ny = y + dy[d];
+                if (terra(nx, ny) && !visitado[nx][ny]) {
+                    visitado[nx][ny] = true;
+                    pilha.push({nx, ny});
+                }
             }
         }
     };
 
-    dfs(stockholm.first, stockholm.second);
+    flood(sx, sy);
+    cout << area << "\n";
 
-    cout << land << endl;
-    
-    while(u--){
-        int new_x, new_y;
-        cin >> new_x >> new_y;
-        new_x--;
-        new_y--;
-        image[new_x][new_y] = '#';
-        for(int i = 0; i < 4; i++){
-            
-            if(!valid(new_x + dx[i], new_y + dy[i])) continue;
-
-            // Se algum vizinho ja foi for visitado
-            if(visited[new_x + dx[i]][new_y + dy[i]]){
-                dfs(new_x, new_y);
+    while (u--) {
+        int x, y;
+        cin >> x >> y;
+        x--, y--;
+        mapa[x][y] = '#';
+        for (int d = 0; d < 4; d++) {
+            int nx = x + dx[d], ny = y + dy[d];
+            if (terra(nx, ny) && visitado[nx][ny]) {
+                flood(x, y);
                 break;
             }
         }
-
-        cout << land << endl;
+        cout << area << "\n";
     }
 }

@@ -1,134 +1,61 @@
+/*
+ * Mahmoud and Ehab and the function — Codeforces 862E
+ * https://codeforces.com/contest/862/problem/E
+ *
+ * Problema: vetores a (tamanho n) e b (tamanho m >= n). Para cada
+ * deslocamento j, f(j) = |sum_i (-1)^i (a_i - b_{i+j})|. Imprimir o menor
+ * f(j) e, depois de cada uma de q atualizações "soma x a a[l..r]", de novo.
+ *
+ * Ideia: f(j) = |A - B_j|, com A = soma alternada de a e B_j = soma alternada
+ * da janela de b que começa em j (sinal + no começo da janela).
+ *   - Os B_j não mudam: calcula todos com uma janela deslizante e ordena.
+ *   - Uma atualização em a[l..r] só muda A se o intervalo tem tamanho ímpar,
+ *     e o sinal depende da paridade de l.
+ *   - A resposta é o B_j mais próximo de A: busca binária (lower_bound).
+ *
+ * Complexidade: O((m + q) log m)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+    int n, m, q;
+    cin >> n >> m >> q;
+    vector<long long> a(n), b(m);
+    for (auto& x : a) cin >> x;
+    for (auto& x : b) cin >> x;
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
+    long long A = 0;
+    for (int i = 0; i < n; i++) A += (i % 2 == 0 ? a[i] : -a[i]);
 
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-	fastio;
-	int n, m, q;
-	cin >> n >> m >> q;
-	vector<int> a(n), b(m), sum;
-	int soma_a = 0;
-
-	for(auto &aa:a) cin >> aa;
-	for(auto &bb:b) cin >> bb;
-
-
-	for(int i = 0; i < n; i++){
-		if(i % 2 == 0) soma_a += a[i];
-		else soma_a -= a[i];
-	}
-
-	int sum_x = 0, sum_y = 0; 
-	for(int i = 0, j = 0; i < m; i++){
-		
-		// faz a soma
-		if(i % 2 == 0) sum_x += b[i];
-		else sum_y += b[i];
-
-		if(i - j + 1 == a.size()){
-
-			if(j % 2 == 0) sum.push_back(sum_x - sum_y);
-			else sum.push_back(sum_y - sum_x);
-
-			// remove
-			if(j % 2 == 0) sum_x -= b[j];
-			else sum_y -= b[j];
-			j++;
-		}
-	}
-
-	sort(sum.begin(), sum.end());
-
-	auto get_closest = [&](int target) {
-        auto it = lower_bound(sum.begin(), sum.end(), target);
-        int ans = 9e18; // safely large value for long long
-        if(it != sum.end()) {
-            ans = min(ans, abs(target - *it));
+    // Janela [j, j + n): soma_par = soma de b nos índices pares, soma_impar idem.
+    vector<long long> B;
+    long long soma_par = 0, soma_impar = 0;
+    for (int i = 0, j = 0; i < m; i++) {
+        (i % 2 == 0 ? soma_par : soma_impar) += b[i];
+        if (i - j + 1 == n) {
+            B.push_back(j % 2 == 0 ? soma_par - soma_impar : soma_impar - soma_par);
+            (j % 2 == 0 ? soma_par : soma_impar) -= b[j];
+            j++;
         }
-        if(it != sum.begin()) {
-            it--;
-            ans = min(ans, abs(target - *it));
-        }
+    }
+    sort(B.begin(), B.end());
+
+    auto mais_proximo = [&](long long alvo) {
+        auto it = lower_bound(B.begin(), B.end(), alvo);
+        long long ans = LLONG_MAX;
+        if (it != B.end()) ans = min(ans, *it - alvo);
+        if (it != B.begin()) ans = min(ans, alvo - *prev(it));
         return ans;
     };
 
-	// int maximo = 1;
-	// while(maximo * 2 < sum.size()){
-	// 	maximo *= 2;
-	// }
-
-	// int cnt = 0;
-	// for(int i = maximo; i >= 1; i /= 2){
-	// 	if(cnt + i >= sum.size()) continue;
-	// 	if(abs(soma_a - sum[cnt + i]) < abs(soma_a - sum[cnt])){
-	// 		cnt += i;
-	// 	}
-	// }
-
-	// cout << abs(soma_a - sum[cnt]) << endl;
-
-	cout << get_closest(soma_a) << endl;
-
-	while(q--){
-		int x, y, val;
-		cin >> x >> y >> val;
-
-		if((y - x + 1) % 2 != 0){
-            if (x % 2 != 0) soma_a += val;
-			else soma_a -= val;
-        }
-
-		// cnt = 0;
-		// for(int i = maximo; i >= 1; i /= 2){
-		// 	if(cnt + i >= sum.size()) continue;
-		// 	if(abs(soma_a - sum[cnt + i]) < abs(soma_a - sum[cnt])){
-		// 		cnt += i;
-		// 	}
-		// 	cout << abs(soma_a - sum[cnt]) << endl;
-		// }
-
-		cout << get_closest(soma_a) << endl;
-	}
-
-	return 0;
+    cout << mais_proximo(A) << "\n";
+    while (q--) {
+        long long l, r, x;
+        cin >> l >> r >> x;
+        if ((r - l + 1) % 2 == 1) A += (l % 2 == 1 ? x : -x);  // l é 1-indexado
+        cout << mais_proximo(A) << "\n";
+    }
 }
