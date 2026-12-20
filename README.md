@@ -36,6 +36,10 @@ https://usaco.guide/bronze/intro-complete  →  training/usaco/bronze/intro-comp
 
 A problem goes in the module where the guide lists it, even when it comes from another judge (CSES, Codeforces, ...) or another division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). If the Bronze and Silver versions of a problem are in the same module, keep one solution, since the Silver one also solves Bronze. Problems the guide doesn't list go in the topic folders of `training/`.
 
+If the guide lists the same problem in more than one module, put a copy of the solution in each of those modules (Three Logos is in both `bronze/casework/` and `bronze/complete-rec/`), so it can be found from any of them. The copies don't update each other: after changing one, copy it over the others.
+
+The folder name is copied from the URL as-is, even when it breaks the kebab-case rule (`https://usaco.guide/gold/PURS` → `training/usaco/gold/PURS/`). The divisions are `bronze`, `silver`, `gold` and `plat`.
+
 ### Testing
 
 `test.sh` feeds the input through stdin, so a USACO solution that calls `file("name")` reads `name.in` instead and can't be checked this way. Keep the `file(...)` line commented while testing and uncomment it to submit.
