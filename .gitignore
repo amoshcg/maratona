@@ -6,12 +6,15 @@
 /training/**
 !/training/**/
 !/training/**/*.*
+/usaco/**
+!/usaco/**/
+!/usaco/**/*.*
+/cses/**
+!/cses/**/
+!/cses/**/*.*
 /notebook/**
 !/notebook/**/
 !/notebook/**/*.*
-
-# Local scratch inputs
-teste.txt
 
 # Compiled programs (after the rules above so they win)
 *.out

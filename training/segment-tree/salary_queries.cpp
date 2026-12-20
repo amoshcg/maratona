@@ -1,1 +1,1 @@
-../usaco/gold/PURS/salary_queries.cpp
+../../usaco/gold/PURS/salary_queries.cpp

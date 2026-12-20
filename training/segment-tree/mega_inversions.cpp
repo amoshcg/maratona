@@ -1,1 +1,1 @@
-../usaco/gold/PURS/mega_inversions.cpp
+../../usaco/gold/PURS/mega_inversions.cpp

@@ -1,1 +1,1 @@
-../usaco/gold/PURS/list_removals.cpp
+../../usaco/gold/PURS/list_removals.cpp

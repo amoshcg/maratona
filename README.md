@@ -8,7 +8,9 @@ Competitive programming: solutions, training and my algorithm notebook.
 |---|---|
 | `notebook/` | Algorithm library to print for contests (see [notebook/README.md](notebook/README.md)) |
 | `contests/` | One folder per contest: `contests/<judge-or-event>/<edition>/` |
-| `training/` | Topic practice: USACO Guide (`training/usaco/`), CSES, segment trees, ... |
+| `usaco/` | USACO Guide problems, by division and module (see below) |
+| `cses/` | CSES Problem Set |
+| `training/` | Topic practice: segment trees, DP, ... |
 
 Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); files use snake_case (`coin_combinations_ii.cpp`, `xor_properties.txt`).
 
@@ -26,21 +28,21 @@ The folder sits where the single file would have been (`i.cpp` → `i-irritating
 
 ### USACO Guide
 
-Path: `training/usaco/<division>/<module>/`, where `<module>` is the last part of the module's URL:
+Path: `usaco/<division>/<module>/`, where `<module>` is the last part of the module's URL:
 
 ```
-https://usaco.guide/bronze/intro-complete  →  training/usaco/bronze/intro-complete/
+https://usaco.guide/bronze/intro-complete  →  usaco/bronze/intro-complete/
 ```
 
-The folder name is copied from the URL as-is, even outside kebab-case (`https://usaco.guide/gold/PURS` → `training/usaco/gold/PURS/`). The divisions are `bronze`, `silver`, `gold` and `plat`.
+The folder name is copied from the URL as-is, even outside kebab-case (`https://usaco.guide/gold/PURS` → `usaco/gold/PURS/`). The divisions are `bronze`, `silver`, `gold` and `plat`.
 
-Each problem has **one** solution file, in the module where the guide lists it, even if it comes from another judge or division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). Bronze and Silver versions in the same module share one file, since the Silver solution also solves Bronze. Every other place the problem belongs, another module that lists it or a topic folder of `training/`, gets a relative symbolic link to that file:
+Each problem has **one** solution file, in the module where the guide lists it, even if it comes from another judge or division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). Bronze and Silver versions in the same module share one file, since the Silver solution also solves Bronze. Every other place the problem belongs, another module that lists it, `cses/` or a topic folder of `training/`, gets a relative symbolic link to that file:
 
 ```bash
-ln -sr training/usaco/gold/PURS/salary_queries.cpp training/segment-tree/salary_queries.cpp
+ln -sr usaco/gold/PURS/salary_queries.cpp training/segment-tree/salary_queries.cpp
 ```
 
-Problems the guide doesn't list live only in the topic folders. On GitHub a link opens as the path it points to; on Windows, clone with `git clone -c core.symlinks=true` (needs Developer Mode).
+Problems the guide doesn't list live only in `cses/` or the topic folders. On GitHub a link opens as the path it points to; on Windows, clone with `git clone -c core.symlinks=true` (needs Developer Mode).
 
 ## Tools
 

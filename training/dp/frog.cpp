@@ -1,1 +1,1 @@
-../usaco/gold/intro-dp/frog.cpp
+../../usaco/gold/intro-dp/frog.cpp

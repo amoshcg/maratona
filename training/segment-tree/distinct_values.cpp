@@ -1,1 +1,1 @@
-../usaco/gold/PURS/distinct_values_queries.cpp
+../../usaco/gold/PURS/distinct_values_queries.cpp

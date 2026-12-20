@@ -1,1 +1,1 @@
-../usaco/bronze/complete-rec/air_cownditioning_ii.cpp
+../../usaco/bronze/complete-rec/air_cownditioning_ii.cpp

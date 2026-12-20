@@ -1,1 +1,1 @@
-../usaco/gold/PURS/irrigation.cpp
+../../usaco/gold/PURS/irrigation.cpp

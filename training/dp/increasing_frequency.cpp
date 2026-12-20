@@ -1,1 +1,1 @@
-../usaco/gold/intro-dp/increasing_frequency.cpp
+../../usaco/gold/intro-dp/increasing_frequency.cpp
