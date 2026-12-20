@@ -9,7 +9,7 @@ Competitive programming: solutions, training and my algorithm notebook.
 | `tools/` | Scripts: create, build and test solutions; the C++ template |
 | `notebook/` | Algorithm library to print for contests (see [notebook/README.md](notebook/README.md)) |
 | `contests/` | One folder per contest: `contests/<judge-or-event>/<edition>/` |
-| `training/` | Topic practice: USACO guide, CSES, segment trees, DP, ... |
+| `training/` | Topic practice: USACO Guide (`training/usaco/`), CSES, segment trees, ... |
 | `scratch/` | Unsorted experiments: review and move or delete |
 
 Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); files use snake_case (`coin_combinations_ii.cpp`, `xor_properties.txt`).
@@ -34,7 +34,7 @@ Path: `training/usaco/<division>/<module>/`, where `<module>` is the last part o
 https://usaco.guide/bronze/intro-complete  →  training/usaco/bronze/intro-complete/
 ```
 
-Rename an existing module folder instead of creating a second one for the same module. A problem goes in the module where the guide lists it, even when it is from another division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). If the Bronze and Silver versions of a problem are in the same module, keep one solution, since the Silver one also solves Bronze.
+A problem goes in the module where the guide lists it, even when it comes from another judge (CSES, Codeforces, ...) or another division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). If the Bronze and Silver versions of a problem are in the same module, keep one solution, since the Silver one also solves Bronze. Problems the guide doesn't list go in the topic folders of `training/`.
 
 ### Testing
 
