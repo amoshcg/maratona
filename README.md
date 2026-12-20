@@ -9,7 +9,7 @@ Competitive programming: solutions, training and my algorithm notebook.
 | `notebook/` | Algorithm library to print for contests (see [notebook/README.md](notebook/README.md)) |
 | `contests/` | One folder per contest: `contests/<judge-or-event>/<edition>/` |
 | `training/` | Topic practice: USACO Guide (`training/usaco/`), CSES, segment trees, ... |
-| `scratch/` | Unsorted experiments: review and move or delete |
+| `scratch/` | Local drafts, ignored by git: move a solution out when it is worth keeping |
 
 Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); files use snake_case (`coin_combinations_ii.cpp`, `xor_properties.txt`).
 

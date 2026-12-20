@@ -9,11 +9,9 @@
 /notebook/**
 !/notebook/**/
 !/notebook/**/*.*
-/scratch/**
-!/scratch/**/
-!/scratch/**/*.*
 
-# Local scratch inputs
+# Local drafts and scratch inputs, never committed
+/scratch/
 teste.txt
 
 # Compiled programs (after the rules above so they win)

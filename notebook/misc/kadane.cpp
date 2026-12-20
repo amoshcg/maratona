@@ -1,3 +1,13 @@
+/**
+ * Kadane's algorithm (maximum subarray sum)
+ *
+ * Use:   largest sum of a non-empty contiguous subarray.
+ * Note:  curr = best sum ending at i: extend it or restart at v[i].
+ *        All negative -> the largest element. ans and curr start at -1e9,
+ *        so values below -1e9 need a smaller start.
+ * Time:  O(n)
+ * Seen:  training/usaco/silver/more-prefix-sums/max_subarray_sum.cpp
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
