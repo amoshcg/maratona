@@ -1,69 +1,34 @@
+/*
+ * B - Mapping — AtCoder Beginner Contest 454
+ * https://atcoder.jp/contests/abc454/tasks/abc454_b
+ *
+ * Problema: N pessoas e M tipos de roupa; a pessoa i veste o tipo F_i.
+ * Responder Yes/No: (1) todas vestem tipos diferentes? (2) todo tipo é usado
+ * por alguém?
+ *
+ * Ideia: contar quantas pessoas usam cada tipo. (1) nenhum tipo tem 2+;
+ * (2) nenhum tipo tem 0.
+ *
+ * Complexidade: O(N + M)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    int n, m;
+    cin >> n >> m;
+    vector<int> usam(m + 1, 0);
+    for (int i = 0; i < n; i++) {
+        int f;
+        cin >> f;
+        usam[f]++;
+    }
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-int main(){
-	fastio;
-	int n, m;
-	cin >> n >> m;
-	vector<int> v(n);
-	vector<int> clothes(m);
-	cin >> v;
-
-	set<int> diff;
-	for(auto p:v){
-		diff.insert(p);
-	}
-	if(diff.size() == v.size()) cout << "Yes" << endl;
-	else cout << "No" << endl;
-
-	for(auto p:v){
-		p--;
-		clothes[p]++;
-	}
-
-	int count = 0;
-	for(auto c:clothes){
-		if(c) count++;
-	}
-	if(count == clothes.size()) cout << "Yes" << endl;
-	else cout << "No" << endl;
-	return 0;
+    bool todas_diferentes = true, todos_usados = true;
+    for (int t = 1; t <= m; t++) {
+        if (usam[t] >= 2) todas_diferentes = false;
+        if (usam[t] == 0) todos_usados = false;
+    }
+    cout << (todas_diferentes ? "Yes" : "No") << "\n";
+    cout << (todos_usados ? "Yes" : "No") << "\n";
 }

@@ -1,90 +1,55 @@
+/*
+ * C - Inc, Dec, Xor — AtCoder Beginner Contest 470
+ * https://atcoder.jp/contests/abc470/tasks/abc470_c
+ *
+ * Problema: vetor A de N zeros e Q operações: "1 x" soma 1 em A_x; "2"
+ * subtrai 1 de todo A_i >= 1. Depois de cada operação, imprimir o XOR de A.
+ *
+ * Ideia: manter o XOR atualizado (tira o valor antigo com XOR, coloca o
+ * novo) e uma lista só com as posições positivas. A operação 2 percorre só
+ * essa lista. Cada unidade somada por uma operação 1 é tirada no máximo uma
+ * vez, então o total de trabalho das operações 2 é O(Q).
+ *
+ * Complexidade: O(N + Q) amortizado
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+    int n, q;
+    cin >> n >> q;
+    vector<long long> a(n, 0);
+    vector<bool> na_lista(n, false);
+    vector<int> positivos;
+    long long x = 0;
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-	fastio;
-	int n, q;
-	cin >> n >> q;
-	vector<int> v(n);
-
-	int x = 0;
-
-	// cout << n << q << endl;
-
-	vector<bool> taken(n);
-	vector<int> bigger;
-	for(int i = 0; i < q; i++){
-		int op;
-		cin >> op;
-
-		if(op == 1){
-			int pos;
-			cin >> pos;
-			x ^= v[pos - 1];
-			v[pos - 1]++;
-			x ^= v[pos - 1];
-
-			
-			if(v[pos - 1] && !taken[pos - 1]){
-				taken[pos - 1] = true;
-				bigger.push_back(pos - 1);
-			}
-			
-			// cout << "pos " << pos << endl;
-		} else {
-			vector<int> aux;
-			for(int j = 0; j < bigger.size(); j++){
-				x ^= v[bigger[j]];
-				v[bigger[j]]--;
-				x ^= v[bigger[j]];
-				if(v[bigger[j]] > 0) aux.push_back(bigger[j]);
-				else taken[bigger[j]] = false;
-			}
-			bigger = aux;
-		}
-
-		cout << x << endl;
-	}
-	return 0;
+    while (q--) {
+        int op;
+        cin >> op;
+        if (op == 1) {
+            int i;
+            cin >> i;
+            i--;
+            x ^= a[i];
+            a[i]++;
+            x ^= a[i];
+            if (!na_lista[i]) {
+                na_lista[i] = true;
+                positivos.push_back(i);
+            }
+        } else {
+            vector<int> continuam;
+            for (int i : positivos) {
+                x ^= a[i];
+                a[i]--;
+                x ^= a[i];
+                if (a[i] > 0) continuam.push_back(i);
+                else na_lista[i] = false;
+            }
+            positivos = continuam;
+        }
+        cout << x << "\n";
+    }
 }

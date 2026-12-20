@@ -1,89 +1,52 @@
+/*
+ * D - Integer-duplicated Path — AtCoder Beginner Contest 448
+ * https://atcoder.jp/contests/abc448/tasks/abc448_d
+ *
+ * Problema: árvore com N vértices, cada um com um valor A_i. Para cada
+ * vértice k, o caminho do vértice 1 até k tem dois vértices com o mesmo
+ * valor? ("Yes"/"No")
+ *
+ * Ideia: DFS a partir do 1 mantendo a contagem de cada valor no caminho
+ * atual (entra no vértice: soma; sai: subtrai) e quantos valores aparecem 2
+ * ou mais vezes (repetidos). A resposta de k é "repetidos > 0" quando a DFS
+ * está em k.
+ *
+ * Complexidade: O(N log N)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
+vector<vector<int>> adj;
+vector<int> valor;
+vector<bool> ans;
+map<int, int> no_caminho;  // quantas vezes cada valor aparece no caminho 1 -> atual
+int repetidos = 0;         // quantos valores aparecem 2+ vezes no caminho
+
+void dfs(int u, int pai) {
+    if (++no_caminho[valor[u]] == 2) repetidos++;
+    ans[u] = repetidos > 0;
+    for (int v : adj[u])
+        if (v != pai) dfs(v, u);
+    if (no_caminho[valor[u]]-- == 2) repetidos--;
 }
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
+    int n;
+    cin >> n;
+    valor.resize(n);
+    adj.resize(n);
+    ans.assign(n, false);
+    for (int& x : valor) cin >> x;
+    for (int i = 0; i < n - 1; i++) {
+        int u, v;
+        cin >> u >> v;
+        u--, v--;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
 
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-vector<vector<int>> nodes;
-vector<int> value;
-vector<bool> visited;
-vector<int> ans;
-
-int dupla = 0;
-map<int,int> mp;
-
-void dfs(int u){
-	visited[u] = true;
-
-	mp[value[u]]++;
-	if(mp[value[u]] == 2) dupla++;
-
-	for(auto v:nodes[u]){
-		if(!visited[v]) dfs(v);
-	}
-
-	ans[u] = dupla > 0;
-
-	if(mp[value[u]] == 2) dupla--;
-
-	mp[value[u]]--;
-}
-
-int main(){
-	fastio;
-	int n;
-	cin >> n;
-	value.resize(n);
-	nodes.resize(n);
-	visited.assign(n, false);
-	ans.assign(n, 0);
-
-	cin >> value;
-
-	for(int i = 0; i < n - 1; i++){
-		int x, y;
-		cin >> x >> y;
-		x--;
-		y--;
-		nodes[x].push_back(y);
-		nodes[y].push_back(x);
-	}
-	dfs(0);
-	for(auto &a:ans) cout << (a ? "Yes" : "No") << endl;
-	return 0;
+    dfs(0, -1);
+    for (bool a : ans) cout << (a ? "Yes" : "No") << "\n";
 }

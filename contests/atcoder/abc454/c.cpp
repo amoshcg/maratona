@@ -1,71 +1,42 @@
+/*
+ * C - Straw Millionaire — AtCoder Beginner Contest 454
+ * https://atcoder.jp/contests/abc454/tasks/abc454_c
+ *
+ * Problema: Takahashi começa com o item 1. O amigo i troca o item A_i pelo
+ * item B_i. Quantos tipos de item ele consegue ter (contando o 1)?
+ *
+ * Ideia: grafo dirigido com arestas A_i -> B_i. A resposta é o número de
+ * vértices alcançáveis a partir do 1 (DFS).
+ *
+ * Complexidade: O(N + M)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
+vector<vector<int>> troca;
+vector<bool> visitado;
+int alcancados = 0;
+
+void dfs(int u) {
+    visitado[u] = true;
+    alcancados++;
+    for (int v : troca[u])
+        if (!visitado[v]) dfs(v);
 }
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
+    int n, m;
+    cin >> n >> m;
+    troca.resize(n);
+    visitado.assign(n, false);
+    for (int i = 0; i < m; i++) {
+        int a, b;
+        cin >> a >> b;
+        troca[a - 1].push_back(b - 1);
+    }
 
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-vector<bool> visited;
-vector<vector<int>> node;
-set<int> ans;
-void dfs(int x){
-	visited[x] = true;
-	ans.insert(x);
-	for(auto y:node[x]){
-		if(!visited[y]){
-			dfs(y);
-		}
-	}
-}
-
-int main(){
-	fastio;
-	int n, m;
-	cin >> n >> m;
-	visited.assign(n, false);
-	node.resize(n);
-	for(int i = 0; i < m; i++){
-		int x, y;
-		cin >> x >> y;
-		x--;
-		y--;
-		node[x].push_back(y);
-	}
-	dfs(0);
-	cout << ans.size() << endl;
-	return 0;
+    dfs(0);
+    cout << alcancados << "\n";
 }

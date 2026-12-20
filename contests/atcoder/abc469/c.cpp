@@ -1,79 +1,50 @@
+/*
+ * C - Cantrip — AtCoder Beginner Contest 469
+ * https://atcoder.jp/contests/abc469/tasks/abc469_c
+ *
+ * Problema: N sacos em fila, cada um "acerto" ('o') ou "erro" ('x'). Para
+ * cada k: Takahashi pega os k primeiros sacos e depois, enquanto tiver um
+ * acerto na mão e a fila não acabar, gasta um acerto para pegar o próximo
+ * saco. Quantos sacos ele pega no total?
+ *
+ * Ideia: começando com k, ele para no primeiro j em que os acertos dos k
+ * primeiros sacos foram todos gastos pelos erros que vieram depois:
+ * acertos(1..k) <= erros(k+1..j) (um acerto pego depois se paga sozinho).
+ * Com somas de prefixo isso é uma comparação. Esse j só cresce com k, então
+ * uma fila resolve todos os k numa passada: cada k entra na fila e sai
+ * quando a condição vale (resposta j); quem não sai pega todos os N.
+ *
+ * Complexidade: O(N)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-    return is >> p.first >> p.second;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-    for(auto& elem: v){
-        is >> elem;
-    }
-    return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-    return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-
-ostream& operator<<(ostream& os, const Container& c) {
-    os << "[";
-    bool first = true;
-    for(const auto& elem : c){
-    if(!first) os << ", ";
-        os << elem;
-        first = false;
-    }
-    return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-    fastio;
     int n;
     string s;
     cin >> n >> s;
-    vector<int> candie(n), vazio(n);
-    
-    candie[0] = s[0] == 'o';
-    vazio[0] = s[0] == 'x';
 
-    for(int i = 1; i < n; i++){
-        candie[i] += candie[i - 1] + (s[i] == 'o');
-        
-        vazio[i] += vazio[i - 1] + (s[i] == 'x');
+    // acertos[i] / erros[i] = quantos 'o' / 'x' em s[0..i]
+    vector<int> acertos(n), erros(n);
+    for (int i = 0; i < n; i++) {
+        acertos[i] = (i ? acertos[i - 1] : 0) + (s[i] == 'o');
+        erros[i] = (i ? erros[i - 1] : 0) + (s[i] == 'x');
     }
 
-    int cnt = 0;
-    queue<int> bag;
-    for(int i = 0 ; i < n; i++){
-
-        bag.push(i);
-
-        while(!bag.empty() && candie[bag.front()] <= vazio[i] - vazio[bag.front()]){
-            cout << i + 1 << endl;
-            bag.pop();
-            cnt++;
+    queue<int> esperando;  // k - 1 dos que ainda não pararam
+    for (int j = 0; j < n; j++) {
+        esperando.push(j);
+        while (!esperando.empty()) {
+            int k = esperando.front();
+            if (acertos[k] > erros[j] - erros[k]) break;
+            cout << j + 1 << "\n";
+            esperando.pop();
         }
     }
-
-    for(int i = 0; i < s.size() - cnt; i++) cout << s.size() << endl;
-    return 0;
+    while (!esperando.empty()) {
+        cout << n << "\n";
+        esperando.pop();
+    }
 }
-
-// Acaba quando o prefixo da posição é menor ou igual que o sufixo da posição

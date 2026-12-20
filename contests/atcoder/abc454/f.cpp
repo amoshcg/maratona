@@ -1,45 +1,15 @@
+/*
+ * F - Make it Palindrome 2 — AtCoder Beginner Contest 454
+ * https://atcoder.jp/contests/abc454/tasks/abc454_f
+ *
+ * Problema: sequência A com valores em [0, M). Uma operação escolhe um
+ * intervalo contíguo e soma 1 (módulo M) a todos os elementos dele. Menor
+ * número de operações para deixar A palíndromo (T casos).
+ *
+ * Status: NÃO RESOLVIDO.
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
-
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-int main(){
-	fastio;
-	return 0;
+int main() {
 }

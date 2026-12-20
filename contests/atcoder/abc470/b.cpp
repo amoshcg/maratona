@@ -1,53 +1,26 @@
+/*
+ * B - Monocolor — AtCoder Beginner Contest 470
+ * https://atcoder.jp/contests/abc470/tasks/abc470_b
+ *
+ * Problema: N bolas com cores de 1 a N. Uma operação repinta uma bola com
+ * qualquer cor. Menor número de operações para deixar todas da mesma cor.
+ *
+ * Ideia: manter a cor mais frequente e repintar o resto: N - (maior
+ * frequência).
+ *
+ * Complexidade: O(N)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
-
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-	fastio;
-	int n;
-	cin >> n;
-	for(int i = 1; i <= n; i++){
-		i % 3 == 0 ? cout << "Fizz" << endl : cout << i << endl;
-	}
-	return 0;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> freq(n + 1, 0);
+    for (int i = 0; i < n; i++) {
+        int c;
+        cin >> c;
+        freq[c]++;
+    }
+    cout << n - *max_element(freq.begin(), freq.end()) << "\n";
 }

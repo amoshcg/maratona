@@ -1,97 +1,41 @@
+/*
+ * D - (xx) — AtCoder Beginner Contest 454
+ * https://atcoder.jp/contests/abc454/tasks/abc454_d
+ *
+ * Problema: strings de '(', 'x' e ')'. Pode trocar "(xx)" por "xx" ou "xx"
+ * por "(xx)", quantas vezes quiser. Dá para transformar A em B?
+ *
+ * Ideia: as operações são reversíveis, então basta levar A e B para uma
+ * forma "reduzida" (sem nenhum "(xx)") e comparar. Para reduzir, monta a
+ * string caractere por caractere como uma pilha: sempre que o fim vira
+ * "(xx)", troca por "xx". Isso pega também os casos aninhados, como
+ * "((xx))" -> "(xx)" -> "xx".
+ *
+ * Complexidade: O(|A| + |B|)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
+string reduz(const string& s) {
+    string r;
+    for (char c : s) {
+        r += c;
+        if (r.size() >= 4 && r.compare(r.size() - 4, 4, "(xx)") == 0) {
+            r.resize(r.size() - 4);
+            r += "xx";
+        }
+    }
+    return r;
 }
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-
-void xd(string &s){
-	if(s.substr(s.size() - 4, 4) == "(xx)"){
-		s.pop_back();
-		s.pop_back();
-		s.pop_back();
-		s.pop_back();
-		s.push_back('x');
-		s.push_back('x');
-	}
-	
-}
-
-string to_s(stack<char> &stk){
-	string s;
-	while(!stk.empty()){
-		s += stk.top();
-		stk.pop();
-	}
-	reverse(s.begin(), s.end());
-	return s;
-}
-
-// Desfaz tudo e depois compara
-int main(){
-	fastio;
-	int t;
-	cin >> t;
-	while(t--){
-		int i = 0, j = 0;
-		string a, b;
-		cin >> a >> b;
-
-		string ans1 = {};
-		for(int i = 0; i < a.size(); i++){
-			ans1 += a[i];
-			if(ans1.size() >= 4){
-				xd(ans1);
-			}
-		}
-
-		string ans2 = {};
-		for(int i = 0; i < b.size(); i++){
-			ans2 += b[i];
-			if(ans2.size() >= 4){
-				xd(ans2);
-			}
-		}
-
-		if(ans1 == ans2) cout << "Yes" << endl;
-		else cout << "No" << endl;
-	}
-
-
-	return 0;
+    int t;
+    cin >> t;
+    while (t--) {
+        string a, b;
+        cin >> a >> b;
+        cout << (reduz(a) == reduz(b) ? "Yes" : "No") << "\n";
+    }
 }
