@@ -6,7 +6,7 @@
  * intervalo contíguo e soma 1 (módulo M) a todos os elementos dele. Menor
  * número de operações para deixar A palíndromo (T casos).
  *
- * Status: NÃO RESOLVIDO.
+ * Status: NÃO RESOLVIDO [U01].
  */
 #include <bits/stdc++.h>
 using namespace std;

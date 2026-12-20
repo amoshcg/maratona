@@ -4,7 +4,7 @@
  *
  * Problema: envolve uma matriz n × m e suas rotações e espelhamentos.
  *
- * Status: NÃO RESOLVIDO. A tentativa tinha funções para rotacionar,
+ * Status: NÃO RESOLVIDO [U07]. A tentativa tinha funções para rotacionar,
  * espelhar e comparar matrizes, mas a função principal estava vazia e o
  * main só imprimia a matriz girada 180°.
  */

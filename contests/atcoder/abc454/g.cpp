@@ -7,7 +7,7 @@
  * subárvore de v e k = quantas cores atingem essa frequência. Imprimir a soma
  * de (m_i XOR i) · (k_i XOR i), módulo 998244353.
  *
- * Status: NÃO RESOLVIDO.
+ * Status: NÃO RESOLVIDO [U02].
  */
 #include <bits/stdc++.h>
 using namespace std;

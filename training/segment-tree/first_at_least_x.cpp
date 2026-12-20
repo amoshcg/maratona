@@ -4,7 +4,7 @@
  *
  * Problema: vetor com atualizações e perguntas: o primeiro índice com valor >= x.
  *
- * Status: NÃO RESOLVIDO. O arquivo tinha o código do problema Inversions copiado e não resolvia este.
+ * Status: NÃO RESOLVIDO [U14]. O arquivo tinha o código do problema Inversions copiado e não resolvia este.
  */
 #include <bits/stdc++.h>
 using namespace std;

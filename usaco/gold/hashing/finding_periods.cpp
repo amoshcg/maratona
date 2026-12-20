@@ -5,7 +5,7 @@
  * Problema: um período de s é um prefixo p tal que s é um prefixo de
  * p + p + p + ... Imprimir os tamanhos de todos os períodos.
  *
- * Status: NÃO RESOLVIDO (o arquivo tinha a classe de hash pronta, mas o laço
+ * Status: NÃO RESOLVIDO [U24] (o arquivo tinha a classe de hash pronta, mas o laço
  * principal estava vazio).
  */
 #include <bits/stdc++.h>

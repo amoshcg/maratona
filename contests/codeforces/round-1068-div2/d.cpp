@@ -5,7 +5,7 @@
  * Problema: fazer k operações somando potências de 2 a n, maximizando o
  * número total de "vai-um" (carries) nas somas.
  *
- * Status: NÃO RESOLVIDO (o arquivo só tinha a leitura e uma tabela de DP
+ * Status: NÃO RESOLVIDO [U03] (o arquivo só tinha a leitura e uma tabela de DP
  * declarada).
  */
 #include <bits/stdc++.h>

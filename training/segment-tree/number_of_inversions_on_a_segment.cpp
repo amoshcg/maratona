@@ -4,7 +4,7 @@
  *
  * Problema: vetor com valores de 1 a 40, com atualizações e perguntas do número de inversões em [l, r].
  *
- * Status: NÃO RESOLVIDO. Havia duas tentativas: uma com segment tree de 40 contagens por nó (quebrou nos meus testes) e uma força bruta por pergunta que conta errado quando há valores repetidos (marca o valor em vez de somar).
+ * Status: NÃO RESOLVIDO [U15]. Havia duas tentativas: uma com segment tree de 40 contagens por nó (quebrou nos meus testes) e uma força bruta por pergunta que conta errado quando há valores repetidos (marca o valor em vez de somar).
  */
 #include <bits/stdc++.h>
 using namespace std;

@@ -12,6 +12,8 @@ Competitive programming: solutions, training and my algorithm notebook.
 | `cses/` | CSES Problem Set |
 | `training/` | Topic practice: segment trees, DP, ... |
 
+Problems still to solve are listed in [UPSOLVE.md](UPSOLVE.md), each with an ID and tags; [CLAUDE.md](CLAUDE.md) describes how Claude pulls one for practice.
+
 Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); files use snake_case (`coin_combinations_ii.cpp`, `xor_properties.txt`).
 
 Contest solutions are `a.cpp`, `b.cpp`, ... inside the contest folder; elsewhere the file is named after the problem. Each solution is a single file: a header comment documenting the problem (in Portuguese), then the solution written to be read.

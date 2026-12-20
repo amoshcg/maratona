@@ -4,7 +4,7 @@
  *
  * Problema: envolve uma string s e um número k (com uma DP sobre letras).
  *
- * Status: NÃO RESOLVIDO. A tentativa tinha só o começo de uma DP
+ * Status: NÃO RESOLVIDO [U10]. A tentativa tinha só o começo de uma DP
  * dp[k][letra], com a primeira letra fixada em s[0].
  */
 #include <bits/stdc++.h>

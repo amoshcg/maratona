@@ -7,7 +7,7 @@
  * trocar de gesto no máximo K vezes. Qual o maior número de rodadas que ela
  * consegue ganhar?
  *
- * Status: NÃO RESOLVIDO (a DP estava pela metade e não compilava).
+ * Status: NÃO RESOLVIDO [U25] (a DP estava pela metade e não compilava).
  * A ideia anotada era dp[i][j][g] = melhor resultado nas i primeiras rodadas
  * usando j trocas e terminando com o gesto g.
  */

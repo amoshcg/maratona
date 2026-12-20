@@ -14,7 +14,7 @@
  *
  * Complexidade: O(n log max|x|)
  *
- * Status: NÃO VERIFICADO. A versão salva ainda imprimia o acumulado a cada
+ * Status: NÃO VERIFICADO [U11]. A versão salva ainda imprimia o acumulado a cada
  * passo (debug); esta é a mesma lógica sem essa linha.
  */
 #include <bits/stdc++.h>

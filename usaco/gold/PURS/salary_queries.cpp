@@ -6,7 +6,7 @@
  * do funcionário k para x; "? a b" pergunta quantos funcionários ganham entre
  * a e b. Salários vão até 10^9.
  *
- * Status: NÃO RESOLVIDO (a leitura estava pronta, mas o processamento das
+ * Status: NÃO RESOLVIDO [U22] (a leitura estava pronta, mas o processamento das
  * operações estava vazio). A ideia anotada era comprimir todos os salários
  * (iniciais e das operações) e usar uma segment tree de contagem.
  */

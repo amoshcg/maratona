@@ -6,7 +6,7 @@
  * equipes. A penalidade de uma equipe é (maior habilidade - menor). Contar as
  * divisões com penalidade total no máximo x, módulo 10^9 + 7.
  *
- * Status: NÃO RESOLVIDO (o arquivo só tinha o esqueleto).
+ * Status: NÃO RESOLVIDO [U26] (o arquivo só tinha o esqueleto).
  */
 #include <bits/stdc++.h>
 using namespace std;

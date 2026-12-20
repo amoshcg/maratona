@@ -4,7 +4,7 @@
  *
  * Problema: envolve um ponto e n discos no plano.
  *
- * Status: NÃO RESOLVIDO. A tentativa só lia a entrada e testava se o ponto
+ * Status: NÃO RESOLVIDO [U09]. A tentativa só lia a entrada e testava se o ponto
  * estava dentro de um dos discos.
  */
 #include <bits/stdc++.h>

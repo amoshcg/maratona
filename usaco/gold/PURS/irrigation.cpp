@@ -7,7 +7,7 @@
  * a de menor índice). Responder q perguntas: qual cidade sedia a olimpíada
  * de número k (k > n)?
  *
- * Status: NÃO RESOLVIDO (o arquivo estava vazio).
+ * Status: NÃO RESOLVIDO [U21] (o arquivo estava vazio).
  */
 #include <bits/stdc++.h>
 using namespace std;
