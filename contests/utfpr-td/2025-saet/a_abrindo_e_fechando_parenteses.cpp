@@ -1,134 +1,99 @@
+/*
+ * A - Abrindo e Fechando Parênteses — UTFPR-TD, SAET 2025
+ * Link: ?
+ *
+ * Problema (deduzido do código): uma string de n parênteses e q operações:
+ * "1 l r" inverte todos os parênteses de [l, r] ('(' <-> ')'); "2 l r"
+ * pergunta se a substring [l, r] é uma sequência bem formada ("sim"/"nao").
+ *
+ * Ideia: com '(' = +1 e ')' = -1, [l, r] é bem formada sse a soma é 0 e
+ * nenhum prefixo fica negativo. A segment tree guarda, por nó, a soma e o
+ * menor e o maior prefixo. Inverter um intervalo troca o sinal de tudo:
+ * soma vira -soma, e o menor prefixo vira -(maior) e vice-versa. Por isso
+ * guardar o maior também; a inversão fica preguiçosa (lazy) com um XOR.
+ *
+ * Complexidade: O((n + q) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
-#define endl '\n'
-#define fastio ios_base::sync_with_stdio(false),cin.tie(NULL),cout.tie(NULL)
-
-struct node{
-    int p_min, p_max, sum;
+struct Node {
+    int pmin, pmax, sum;  // menor prefixo, maior prefixo, soma
 };
 
-struct segtree{
-    vector<node> v;
-    vector<int> lazy;
+const Node VAZIO = {INT_MAX, INT_MIN, 0};
+
+Node junta(const Node& a, const Node& b) {
+    if (a.pmin == INT_MAX) return b;
+    if (b.pmin == INT_MAX) return a;
+    return {min(a.pmin, a.sum + b.pmin), max(a.pmax, a.sum + b.pmax), a.sum + b.sum};
+}
+
+struct SegTree {
     int size;
+    vector<Node> t;
+    vector<bool> inverter;  // lazy: o nó precisa ser invertido
 
-    void push(int x, int lx, int rx) {
-        if (lazy[x] == 0) return;
-
-        int original_min = v[x].p_min;
-        v[x].p_min = -v[x].p_max;
-        v[x].p_max = -original_min;
-        v[x].sum = -v[x].sum;
-
-        if (rx - lx != 1) {
-            lazy[2 * x + 1] ^= 1;
-            lazy[2 * x + 2] ^= 1;
+    SegTree(const string& s) {
+        size = 1;
+        while (size < (int)s.size()) size *= 2;
+        t.assign(2 * size, {0, 0, 0});
+        inverter.assign(2 * size, false);
+        for (int i = 0; i < (int)s.size(); i++) {
+            int v = s[i] == '(' ? 1 : -1;
+            t[size - 1 + i] = {v, v, v};
         }
-        lazy[x] = 0;
+        for (int x = size - 2; x >= 0; x--) t[x] = junta(t[2 * x + 1], t[2 * x + 2]);
     }
-
-    node merge(node a, node b) {
-        node res;
-        res.sum = a.sum + b.sum;
-        res.p_max = max(a.p_max, a.sum + b.p_max);
-        res.p_min = min(a.p_min, a.sum + b.p_min);
-        return res;
+    void aplica(int x) {  // inverte o nó x
+        t[x] = {-t[x].pmax, -t[x].pmin, -t[x].sum};
+        inverter[x] = !inverter[x];
     }
-
-    void init(int n){
-        int i = 1;
-        while(i < n) i *= 2;
-        v.resize(2*i);
-        lazy.assign(2*i, false);
-        size = i;
+    void push(int x) {
+        if (!inverter[x]) return;
+        aplica(2 * x + 1);
+        aplica(2 * x + 2);
+        inverter[x] = false;
     }
-
-    void build(vector<char> &a, int x, int lx, int rx){
-        if(rx - lx == 1){
-            if(lx < a.size()){
-                if(a[lx] == '(') v[x] = {1,1,1};
-                else v[x] = {-1,-1,-1};
-            }
+    void inverte(int l, int r, int x, int lx, int rx) {  // [l, r)
+        if (rx <= l || r <= lx) return;
+        if (l <= lx && rx <= r) {
+            aplica(x);
             return;
         }
-        int meio = (rx + lx) / 2;
-        build(a, 2*x+1, lx, meio);
-        build(a, 2*x+2, meio, rx);
-        v[x] = merge(v[2*x+1], v[2*x+2]);
+        push(x);
+        int meio = (lx + rx) / 2;
+        inverte(l, r, 2 * x + 1, lx, meio);
+        inverte(l, r, 2 * x + 2, meio, rx);
+        t[x] = junta(t[2 * x + 1], t[2 * x + 2]);
     }
-
-    void build(vector<char> &a){
-        build(a, 0, 0, size);
+    Node query(int l, int r, int x, int lx, int rx) {
+        if (rx <= l || r <= lx) return VAZIO;
+        if (l <= lx && rx <= r) return t[x];
+        push(x);
+        int meio = (lx + rx) / 2;
+        return junta(query(l, r, 2 * x + 1, lx, meio), query(l, r, 2 * x + 2, meio, rx));
     }
-
-    void invert(int l, int r, int x, int lx, int rx){
-        push(x, lx, rx);
-
-        if(rx <= l || lx >= r) return;
-
-        if(lx >= l && rx <= r) {
-            lazy[x] = 1;
-            push(x, lx, rx);
-            return;
-        }
-
-        int meio = (rx + lx) / 2;
-        invert(l, r, 2*x+1, lx, meio);
-        invert(l, r, 2*x+2, meio, rx);
-        v[x] = merge(v[2*x+1], v[2*x+2]);
-    }
-
-    void invert(int l, int r){
-        invert(l, r, 0, 0, size);
-    }
-
-    node query(int l, int r, int x, int lx, int rx){
-        push(x, lx, rx);
-
-        if(rx <= l || lx >= r) return {(int)1e9, (int)-1e9, 0};
-
-        if(lx >= l && rx <= r) return v[x];
-
-        int meio = (rx + lx) / 2;
-        node esq = query(l, r, 2*x+1, lx, meio);
-        node dir = query(l, r, 2*x+2, meio, rx);
-
-        if (esq.p_min == 1e9) return dir;
-        if (dir.p_min == 1e9) return esq;
-        
-        return merge(esq, dir);
-    }
-
-    bool query(int l, int r){
-        node aux = query(l, r, 0, 0, size);
-        if(aux.sum == 0 && aux.p_min >= 0) return true;
-        else return false;
+    void inverte(int l, int r) { inverte(l, r, 0, 0, size); }
+    bool bem_formada(int l, int r) {
+        Node res = query(l, r, 0, 0, size);
+        return res.sum == 0 && res.pmin >= 0;
     }
 };
 
-signed main(){
-    fastio;
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
+
     int n, q;
     cin >> n >> q;
-    vector<char> v(n);
-    for(int i=0;i<n;i++){
-        cin >> v[i];
-    }
-    segtree seg;
-    seg.init(n);
-    seg.build(v);
-    
-    for(int i = 0; i < q; i++){
+    string s(n, ' ');
+    for (char& c : s) cin >> c;  // lê caractere por caractere (aceita com ou sem espaços)
+
+    SegTree seg(s);
+    while (q--) {
         int op, l, r;
         cin >> op >> l >> r;
-        if(op == 1){
-            seg.invert(l-1, r);
-        } else {
-            if(seg.query(l-1, r)) cout << "sim" << endl;
-            else cout << "nao" << endl;
-        }
+        if (op == 1) seg.inverte(l - 1, r);
+        else cout << (seg.bem_formada(l - 1, r) ? "sim" : "nao") << "\n";
     }
-    return 0;
 }

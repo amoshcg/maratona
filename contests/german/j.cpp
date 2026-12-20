@@ -1,121 +1,55 @@
+/*
+ * J — competição alemã (fonte ainda não identificada)
+ * Link: ?
+ *
+ * Problema (deduzido do código): problema de duas execuções. Na primeira
+ * ("Encode") recebe uma string binária s de tamanho n e devolve outra string
+ * de tamanho n com 0, 1 e 2. Na segunda ("Decode") recebe a string codificada
+ * (possivelmente rotacionada) e precisa recuperar a original.
+ *
+ * Ideia:
+ *   - Encode: troca todo o prefixo até o primeiro '1' (inclusive) por '2'.
+ *     Se não tem '1', devolve s como está.
+ *   - Decode: o bloco de '2' (olhando a string como circular) marca o começo
+ *     da original. O último '2' do bloco era o '1'; os outros eram '0'.
+ *     Rotaciona para começar no bloco. Se tudo é '2', a original era
+ *     0...01.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
+string encode(const string& s) {
+    int primeiro_um = s.find('1');
+    if (primeiro_um == (int)string::npos) return s;
+    return string(primeiro_um + 1, '2') + s.substr(primeiro_um + 1);
 }
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
+string decode(string s) {
+    int n = s.size();
+    if (count(s.begin(), s.end(), '2') == n) return string(n - 1, '0') + "1";
+
+    int comeco = -1, fim = -1;  // primeiro e último '2' do bloco (circular)
+    for (int i = 0; i < n; i++) {
+        int ant = (i - 1 + n) % n;
+        if (s[ant] != '2' && s[i] == '2') comeco = i;
+        if (s[ant] == '2' && s[i] != '2') fim = ant;
+    }
+    if (comeco == -1) return s;  // não tinha '1'
+
+    s[fim] = '1';
+    string ans;
+    for (int k = 0; k < n; k++) {
+        char c = s[(comeco + k) % n];
+        ans += (c == '2' ? '0' : c);
+    }
+    return ans;
 }
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-
-string encode(string s){
-	int start = -1, n = s.size();
-	for(int i = 0; i < n; i++){
-		if(s[i] == '1'){
-			start = i;
-			break;
-		}
-	}
-
-	if(start == -1) return s;
-
-	string ans;
-	for(int i = 0; i <= start; i++){
-		ans += '2';
-	}
-
-	for(int i = start + 1; i < n; i++){
-		ans += s[i];
-	}
-	return ans;
-}
-
-string decode(string s){
-	int start = -1, end = -1, n = s.size();
-
-	int dois = 0;
-	for(int i = 0; i < n; i++){
-		if(s[i] == '2') dois++;
-	}
-
-	if(dois == n) {
-		string ans;
-		for(int i = 0; i < n - 1; i++){
-			ans += '0';
-		} ans += '1';
-		return ans;
-	}
-
-	for(int i = 0; i < n; i++){
-		if(s[((i-1) % n + n) % n] != '2' && s[i] == '2'){
-			start = i;
-		}
-		if(s[((i-1) % n + n) % n] == '2' && s[i] != '2'){
-			end = ((i - 1) % n + n) % n;
-		}
-	}
-
-	if(start == -1) return s;
-
-	s[end] = '1';
-
-	string ans;
-	for(int i = start; i < n; i++){
-		if(s[i] == '2') ans += '0';
-		else ans += s[i];
-	}
-
-	for(int i = 0; i < start; i++){
-		if(s[i] == '2') ans += '0';
-		else ans += s[i];
-	}
-	return ans;
-}
-
-int main(){
-	fastio;
-	string op;
-	cin >> op;
-	int n;
-	cin >> n;
-	string s;
-	cin >> s;
-	if(op == "Encode"){
-		cout << encode(s) << endl;
-	} else {
-		cout << decode(s) << endl;
-	}
-	return 0;
+int main() {
+    string op, s;
+    int n;
+    cin >> op >> n >> s;
+    cout << (op == "Encode" ? encode(s) : decode(s)) << "\n";
 }

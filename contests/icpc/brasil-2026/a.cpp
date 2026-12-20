@@ -1,68 +1,38 @@
+/*
+ * A — ICPC Brasil 2026 (fonte exata ainda não identificada)
+ * Link: ?
+ *
+ * Problema (deduzido do código): n dias, cada um com c_i ordens de compra e
+ * v_i de venda. Cada pergunta dá um dia p: olhando os dias 1..p, imprimir
+ * "COMPRA" se houve mais compras, "VENDA" se houve mais vendas, ou "NEUTRO".
+ *
+ * Ideia: somas de prefixo de c e de v; cada pergunta é uma subtração.
+ *
+ * Complexidade: O(n + q)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+    int n;
+    cin >> n;
+    vector<long long> compra(n + 1, 0), venda(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        cin >> compra[i] >> venda[i];
+        compra[i] += compra[i - 1];
+        venda[i] += venda[i - 1];
+    }
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-	fastio;
-	int n;
-	cin >> n;
-	vector<int> c(n+1), v(n+1);
-	for(int i = 1; i <= n; i++){
-		cin >> c[i] >> v[i];
-		c[i] += c[i-1];
-		v[i] += v[i-1];
-	}
-
-	int q;
-	cin >> q;
-	for(int i = 0; i < q; i++){
-		int pos;
-		cin >> pos;
-		int num = c[pos] - v[pos];
-		if(num == 0) cout << "NEUTRO" << endl;
-		else if (num > 0) cout << "COMPRA" << endl;
-		else cout << "VENDA" << endl;
-	}
-
-	return 0;
+    int q;
+    cin >> q;
+    while (q--) {
+        int p;
+        cin >> p;
+        long long saldo = compra[p] - venda[p];
+        if (saldo == 0) cout << "NEUTRO\n";
+        else if (saldo > 0) cout << "COMPRA\n";
+        else cout << "VENDA\n";
+    }
 }
