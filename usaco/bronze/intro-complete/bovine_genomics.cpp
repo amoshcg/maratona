@@ -1,85 +1,42 @@
+/*
+ * Bovine Genomics — USACO 2017 US Open Bronze
+ * http://www.usaco.org/index.php?page=viewproblem2&cpid=736
+ *
+ * Problema: N vacas com manchas e N sem, cada uma com um genoma de M letras.
+ * Contar os conjuntos de 3 posições distintas que bastam para separar os dois
+ * grupos: nenhuma tripla de letras aparece nos dois grupos.
+ *
+ * Ideia: testar todas as triplas i < j < k (M <= 50). Para cada uma, guardar
+ * num set as triplas de letras das vacas com manchas e ver se alguma vaca sem
+ * manchas repete uma delas.
+ *
+ * Complexidade: O(M³ · N log N)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-// template <typename T, typename U>
-// istream& operator>>(istream& is, pair<T, U>& p) {
-// 	return is >> p.first >> p.second;
-// }
+int main() {
+    // freopen("cownomics.in", "r", stdin), freopen("cownomics.out", "w", stdout);
 
-// template <typename T>
-// istream& operator>>(istream& is, vector<T>& v) {
-// 	for(auto& elem: v){
-// 		is >> elem;
-// 	}
-// 	return is;
-// }
+    int n, m;
+    cin >> n >> m;
+    vector<string> spotty(n), plain(n);
+    for (auto& s : spotty) cin >> s;
+    for (auto& s : plain) cin >> s;
 
-// template <typename T, typename U>
-// ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-// 	return os << "{" << p.first << ", " << p.second << "}";
-// }
+    int ans = 0;
+    for (int i = 0; i < m; i++) {
+        for (int j = i + 1; j < m; j++) {
+            for (int k = j + 1; k < m; k++) {
+                set<string> com_manchas;
+                for (auto& g : spotty) com_manchas.insert({g[i], g[j], g[k]});
 
-// template <typename T>
-// concept IterableContainer = requires(T t) {
-// 	begin(t);
-// 	end(t);
-// } && !same_as<T, string> && !same_as<T, string_view>;
-
-// template<IterableContainer Container>
-// ostream& operator<<(ostream& os, const Container& c) {
-// 	os << "[";
-// 	bool first = true;
-// 	for(const auto& elem : c){
-// 	if(!first) os << ", ";
-//  		os << elem;
-// 		first = false;
-// 	}
-// 	return os << "]";
-// }
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-void setIO(string s){
-    freopen((s + ".in").c_str(), "r", stdin);
-    freopen((s + ".out").c_str(), "w", stdout);
-}
-
-// Se não fizer i = 0, j = i + 1, k = j + 1, não passa no tempo
-// Mesmo i = 0, j = i, k = j não passa
-
-signed main(){
-	fastio;
-	setIO("cownomics");
-	int n, m;
-	cin >> n >> m;
-	vector<string> spotty(n), plain(n);
-	for(int i = 0; i < n; i++) cin >> spotty[i];
-	for(int i = 0; i < n; i++) cin >> plain[i];
-
-	int ans = 0;
-	for(int i = 0; i < m; i++){
-		for(int j = i + 1; j < m; j++){
-			for(int k = j + 1; k < m; k++){
-				if(i == j || i == k || j == k) continue;
-				set<string> s, p;
-				for(int l = 0; l < n; l++) {
-					string aux = {spotty[l][i], spotty[l][j], spotty[l][k]};
-					s.insert(aux);
-				}
-				for(int l = 0; l < n; l++) {
-					string aux = {plain[l][i], plain[l][j], plain[l][k]};
-					p.insert(aux);
-				}
-				bool valid = true;
-				for(auto s2:s) if(p.count(s2)) valid = false;
-				for(auto p2:p) if(s.count(p2)) valid = false;
-				if(valid) ans++;
-			}
-		}
-	}
-	cout << ans << endl;
-	return 0;
+                bool separa = true;
+                for (auto& g : plain)
+                    if (com_manchas.count({g[i], g[j], g[k]})) separa = false;
+                if (separa) ans++;
+            }
+        }
+    }
+    cout << ans << "\n";
 }

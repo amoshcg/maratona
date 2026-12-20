@@ -1,39 +1,37 @@
+/*
+ * Chessboard and Queens — CSES 1624
+ * https://cses.fi/problemset/task/1624
+ *
+ * Problema: num tabuleiro 8×8 com algumas casas proibidas ('*'), de quantas
+ * formas dá para colocar 8 rainhas sem que duas se ataquem?
+ *
+ * Ideia: backtracking linha por linha (uma rainha por linha). Marcar coluna
+ * e as duas diagonais usadas: na diagonal "\" x - y é constante, na "/" x + y.
+ *
+ * Complexidade: O(8!) no pior caso
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
+vector<string> tabuleiro(8);
+bool coluna[8], diag1[15], diag2[15];
 int ans = 0;
-vector<vector<int>> v;
 
-void solve(int y, vector<bool> column, vector<bool> diag1, vector<bool> diag2){
+void coloca(int y) {
     if (y == 8) {
         ans++;
         return;
     }
-    for(int x = 0; x < 8; x++){
-        if (v[y][x] == 1 || column[x] || diag2[x + y] || diag1[x - y + 15]) continue;
-        column[x] = diag1[x - y + 15] = diag2[x + y] = true;
-        solve(y + 1, column, diag1, diag2);
-        column[x] = diag1[x - y + 15] = diag2[x + y] = false;
+    for (int x = 0; x < 8; x++) {
+        if (tabuleiro[y][x] == '*' || coluna[x] || diag1[x - y + 7] || diag2[x + y]) continue;
+        coluna[x] = diag1[x - y + 7] = diag2[x + y] = true;
+        coloca(y + 1);
+        coluna[x] = diag1[x - y + 7] = diag2[x + y] = false;
     }
 }
 
-int main(){
-    v.resize(8, vector<int>(8, 0));
-    vector<bool> diag1(31, false);
-    vector<bool> diag2(31, false);
-    vector<bool> column(8, false);
-
-    for(int i = 0; i < 8; i++){ 
-        for(int j = 0; j < 8; j++){
-            char aux;
-            cin >> aux;
-            if (aux == '*') {
-                v[i][j] = 1;  // mark as blocked
-            }
-        }
-    }
-
-    solve(0, column, diag1, diag2);
-    cout << ans << endl;
-    return 0;
+int main() {
+    for (auto& linha : tabuleiro) cin >> linha;
+    coloca(0);
+    cout << ans << "\n";
 }

@@ -1,19 +1,31 @@
-#include<bits/stdc++.h>
+/*
+ * Apple Division — CSES 1623
+ * https://cses.fi/problemset/task/1623
+ *
+ * Problema: dividir n <= 20 maçãs (pesos até 10^9) em dois grupos com a menor
+ * diferença possível entre os pesos totais.
+ *
+ * Ideia: testar todas as 2^n divisões. A recursão decide, maçã por maçã, em
+ * qual grupo ela vai.
+ *
+ * Complexidade: O(2^n)
+ *
+ * Erros: os pesos somam até 2·10^10, então precisa de long long.
+ */
+#include <bits/stdc++.h>
 using namespace std;
 
-#define endl '\n'
-#define int long long
+vector<long long> peso;
 
-int solve(vector<int> &v, int pos = 0, int A = 0, int B = 0){
-    if(pos == v.size()) return abs(A - B);
-    return min(solve(v, pos+1, A + v[pos], B), solve(v, pos+1, A, B + v[pos]));
+long long divide(int i, long long a, long long b) {
+    if (i == (int)peso.size()) return abs(a - b);
+    return min(divide(i + 1, a + peso[i], b), divide(i + 1, a, b + peso[i]));
 }
 
-signed main(){
+int main() {
     int n;
     cin >> n;
-    vector<int> v(n);
-    for(auto &w:v) cin >> w;
-    cout << solve(v) << endl;
-    return 0;
+    peso.resize(n);
+    for (auto& p : peso) cin >> p;
+    cout << divide(0, 0, 0) << "\n";
 }

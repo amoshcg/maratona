@@ -1,100 +1,34 @@
+/*
+ * Out of Place — USACO 2018 January Bronze
+ * http://www.usaco.org/index.php?page=viewproblem2&cpid=785
+ *
+ * Problema: as vacas estavam ordenadas por altura, mas Bessie saiu do lugar.
+ * Qual o menor número de trocas (de duas vacas quaisquer) para reordenar?
+ *
+ * Ideia: comparar com a fila ordenada. As posições erradas formam um único
+ * "ciclo" causado por Bessie; com k posições erradas bastam k - 1 trocas.
+ *
+ * Complexidade: O(N log N)
+ *
+ * Erros: imprimir k - 1 sem checar k = 0 dá -1 quando Bessie volta para uma
+ * posição com a mesma altura (a fila já está ordenada).
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-// template <typename T, typename U>
-// istream& operator>>(istream& is, pair<T, U>& p) {
-// 	return is >> p.first >> p.second;
-// }
+int main() {
+    // freopen("outofplace.in", "r", stdin), freopen("outofplace.out", "w", stdout);
 
-// template <typename T>
-// istream& operator>>(istream& is, vector<T>& v) {
-// 	for(auto& elem: v){
-// 		is >> elem;
-// 	}
-// 	return is;
-// }
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    for (int& h : v) cin >> h;
 
-// template <typename T, typename U>
-// ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-// 	return os << "{" << p.first << ", " << p.second << "}";
-// }
+    vector<int> ordenado = v;
+    sort(ordenado.begin(), ordenado.end());
 
-// template <typename T>
-// concept IterableContainer = requires(T t) {
-// 	begin(t);
-// 	end(t);
-// } && !same_as<T, string> && !same_as<T, string_view>;
-
-// template<IterableContainer Container>
-// ostream& operator<<(ostream& os, const Container& c) {
-// 	os << "[";
-// 	bool first = true;
-// 	for(const auto& elem : c){
-// 	if(!first) os << ", ";
-//  		os << elem;
-// 		first = false;
-// 	}
-// 	return os << "]";
-// }
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-void setIO(string s){
-    freopen((s + ".in").c_str(), "r", stdin);
-    freopen((s + ".out").c_str(), "w", stdout);
-}
-
-vector<int> v;
-int inversions(int left, int right){
-
-	if(right - left <= 1) return 0;
-
-	int cnt = 0, middle = left + (right - left) / 2;
-	cnt += inversions(left, middle);
-	cnt += inversions(middle, right);
-
-	vector<int> aux;
-	int i = left, j = middle;
-	while(i < middle && j < right){
-		if(v[i] < v[j]){
-			aux.push_back(v[i]);
-			i++;
-		} else {
-			aux.push_back(v[j]);
-			j++;
-			cnt++;
-		}
-	}
-	while(i < middle){
-		aux.push_back(v[i]);
-		i++;
-	}
-	while(j < right){
-		aux.push_back(v[j]);
-		j++;
-	}
-	for(i = left, j = 0; i < right; i++, j++){
-		swap(v[i], aux[j]);
-	}
-	return cnt;
-}
-
-signed main(){
-	fastio;
-	setIO("outofplace");
-	int n;
-	cin >> n;
-	v.resize(n);
-	for(auto &w:v) cin >> w;
-	vector<int> aux = v;
-	sort(aux.begin(), aux.end());
-	int cnt = 0;
-	for(int i = 0; i < n; i++){
-		if(v[i] != aux[i]) cnt++;
-	}
-	cout << cnt - 1 << endl;
-	return 0;
+    int erradas = 0;
+    for (int i = 0; i < n; i++)
+        if (v[i] != ordenado[i]) erradas++;
+    cout << max(0, erradas - 1) << "\n";
 }

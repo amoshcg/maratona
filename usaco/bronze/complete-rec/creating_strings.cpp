@@ -1,61 +1,48 @@
-#include<bits/stdc++.h>
+/*
+ * Creating Strings — CSES 1622
+ * https://cses.fi/problemset/task/1622
+ *
+ * Problema: dada uma string de até 8 letras, imprimir quantas strings
+ * diferentes dá para formar reordenando as letras e depois todas elas em
+ * ordem alfabética.
+ *
+ * Ideia: gerar todas as permutações por backtracking (escolhendo a cada passo
+ * uma letra ainda não usada) e guardar num set, que já remove as repetidas e
+ * mantém a ordem alfabética.
+ *
+ * Complexidade: O(n! · n log n)
+ *
+ * Erros: a versão antiga tinha duas funções quase iguais e a que era chamada
+ * passava a recursão para a outra, então o vetor impresso ficava vazio.
+ */
+#include <bits/stdc++.h>
 using namespace std;
 
 string s;
-set<string> mt_s;
-vector<string> mt;
-int cnt = 0;
+vector<bool> usado;
+set<string> resultado;
 
-void create_strings(vector<bool> escolhido, string aux = {}){
-    if (aux.size() == s.size()) {
-        cnt++;
-        mt_s.insert(aux);
+void gera(string& atual) {
+    if (atual.size() == s.size()) {
+        resultado.insert(atual);
         return;
     }
-    else {
-        for(int i = 0; i < s.size(); i++){
-            if(escolhido[i]) continue;
-            escolhido[i] = true;
-            aux.push_back(s[i]);
-            create_strings(escolhido, aux);
-            aux.pop_back();
-            escolhido[i] = false;
-        }
+    for (int i = 0; i < (int)s.size(); i++) {
+        if (usado[i]) continue;
+        usado[i] = true;
+        atual.push_back(s[i]);
+        gera(atual);
+        atual.pop_back();
+        usado[i] = false;
     }
 }
 
-void create_strings_rep(vector<bool> escolhido, string aux = {}){
-    if (aux.size() == s.size()) {
-        cnt++;
-        mt.push_back(aux);
-        return;
-    }
-    else {
-        for(int i = 0; i < s.size(); i++){
-            if(escolhido[i]) continue;
-            escolhido[i] = true;
-            aux.push_back(s[i]);
-            create_strings(escolhido, aux);
-            aux.pop_back();
-            escolhido[i] = false;
-        }
-    }
-}
-
-int main(){
+int main() {
     cin >> s;
-    vector<bool> escolhido(s.size(), false);
-    
+    usado.assign(s.size(), false);
+    string atual;
+    gera(atual);
 
-    // Usando o vector
-    create_strings_rep(escolhido);
-    cout << mt.size() << endl;
-    for(auto m:mt) cout << m << endl;
-
-
-    // Usando o set
-    // create_strings(escolhido);
-    // cout << mt_s.size() << endl;
-    // for(auto m:mt_s) cout << m << endl;
-    return 0;
+    cout << resultado.size() << "\n";
+    for (auto& r : resultado) cout << r << "\n";
 }
