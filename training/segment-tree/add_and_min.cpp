@@ -1,3 +1,13 @@
+/*
+ * Addition and Minimum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
+ * https://codeforces.com/edu/course/2/lesson/5
+ *
+ * Problema: operações: somar v em [l, r) e perguntar o mínimo de [l, r).
+ *
+ * Ideia: lazy de soma: cada nó guarda o mínimo do intervalo já com as somas aplicadas a ele inteiro; a consulta soma as pendências do caminho.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -15,8 +25,6 @@ struct segtree{
     }
 
     void add(int l, int r, int val, int x, int lx, int rx){
-
-        // Update and push the changes to its children
         v[x] += changes[x];
         if(rx - lx != 1){
             changes[2*x+1] += changes[x];
@@ -27,8 +35,6 @@ struct segtree{
         if(rx <= l || lx >= r) return;
         if(lx >= l && rx <= r){
             v[x] += val;
-
-            // I push the changes its children
             if(rx - lx != 1){
                 changes[2*x+1] += val;
                 changes[2*x+2] += val;
@@ -50,8 +56,6 @@ struct segtree{
     }
 
     int query(int l, int r, int x, int lx, int rx){
-
-        // Update and push the changes to its children
         v[x] += changes[x];
         if(rx - lx != 1){
             changes[2*x+1] += changes[x];
@@ -92,12 +96,6 @@ signed main(){
             cin >> l >> r;
             cout << seg.query(l, r) << endl;
         }
-        // for(int i=0;i<2*seg.size;i++){
-        //     cout << seg.v[i] << " ";
-        // } cout << endl;
-        // for(int i=0;i<2*seg.size;i++){
-        //     cout << seg.changes[i] << " ";
-        // } cout << endl;
     }
     return 0;
 }

@@ -1,12 +1,18 @@
+/*
+ * Earthquakes — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: células com força; operações: construir um prédio de força h na célula i; terremoto de força p em [l, r) destrói os prédios com força <= p e pergunta quantos foram destruídos.
+ *
+ * Ideia: segment tree de mínimo; o terremoto desce só nos nós cujo mínimo é <= p e destrói esses prédios (marcando força infinita). Cada prédio é destruído no máximo uma vez.
+ *
+ * Complexidade: O((n + m) log n) amortizado
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define all(x) x.begin(), x.end()
-#define rall(x) x.rbegin(), x.rend()
 #define endl '\n'
 #define int long long
-#define ld long double
-#define bg3 ios_base::sync_with_stdio(NULL); cin.tie(NULL); cout.tie(NULL);
 
 struct segtree{
     
@@ -61,7 +67,7 @@ struct segtree{
 };
 
 signed main(){
-    bg3;
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
     int n, m;
     cin >> n >> m;
 
@@ -80,12 +86,6 @@ signed main(){
             cin >> l >> r >> p;
             cout << seg.earthquake(l, r, p) << endl;
         }
-        // for(int i=0;i<2*seg.size;i++){
-        //     for(auto [f,s]:seg.v[i]){
-        //         cout << "{" << f << ", " << s << "}" << " ";
-        //     }
-        //     cout << endl;
-        // }
     }
 
     

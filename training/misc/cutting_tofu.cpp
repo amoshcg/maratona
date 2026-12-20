@@ -1,10 +1,19 @@
+/*
+ * Cutting Tofu — fonte não anotada
+ * ?
+ *
+ * Problema: (deduzido do código) um bloco a × b × c e um k; achar a maior fração p/q tal que dá para cortar pelo menos k pedaços de lado p/q (resposta como fração irredutível).
+ *
+ * Ideia: busca binária no lado real; depois, a melhor fração é um dos a/n_a, b/n_b, c/n_c (comparadas com __int128 para não estourar).
+ *
+ * Complexidade: O(T · 100)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define ld long double
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0);
 
 typedef __int128_t int128;
 
@@ -39,7 +48,7 @@ pair<int,int> best_fraction(vector<int> v, ld size){
 }
 
 signed main(){
-    fastio;
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
     int t;
     cin >> t;
     while(t--){

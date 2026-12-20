@@ -1,7 +1,15 @@
+/*
+ * Gerar subconjuntos — exercício
+ * —
+ *
+ * Problema: listar todos os subconjuntos de {1, ..., n}.
+ *
+ * Ideia: recursão: para cada elemento, decide se entra ou não.
+ *
+ * Complexidade: O(2^n · n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
-
-// Variaveis globais
 int n;
 vector<int> v;
 vector<vector<int>> subconjuntos;

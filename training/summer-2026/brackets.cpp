@@ -1,9 +1,18 @@
+/*
+ * Brackets — SPOJ BRCKTS
+ * https://www.spoj.com/problems/BRCKTS/
+ *
+ * Problema: 10 testes; cada um tem uma palavra de parênteses e operações: trocar o parêntese da posição k, ou perguntar se a palavra inteira está bem formada.
+ *
+ * Ideia: com '(' = +1 e ')' = -1, a palavra é bem formada sse a soma total é 0 e nenhum prefixo é negativo; a segment tree guarda soma e menor prefixo por nó.
+ *
+ * Complexidade: O((n + m) log n) por teste
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
 
 struct segtree{
     int size;
@@ -30,7 +39,6 @@ struct segtree{
         build(v, lx, meio, 2*x+1);
         build(v, meio, rx, 2*x+2);
         brackets[x] = brackets[2*x+1] + brackets[2*x+2];
-        // O prefixo do intervalo a esquerda ou todo o intervalo a esquerda mais o prefixo da direita
         prefix_min[x] = min(prefix_min[2*x+1], brackets[2*x+1] + prefix_min[2*x+2]);
     }
 
@@ -87,8 +95,6 @@ signed main(){
         }
         seg.build(v);
 
-        // seg.print();
-
         int m;
         cin >> m;
         for(int j = 0; j < m; j++){
@@ -100,7 +106,6 @@ signed main(){
                 if(seg.check()) cout << "YES" << endl;
                 else cout << "NO" << endl;
             }
-            // seg.print();
         }
     }
 }

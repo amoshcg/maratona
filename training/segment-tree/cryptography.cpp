@@ -1,3 +1,13 @@
+/*
+ * Cryptography — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: n matrizes 2×2 e perguntas: o produto das matrizes de [l, r] (módulo r).
+ *
+ * Ideia: segment tree em que cada nó guarda o produto (na ordem) das matrizes do seu intervalo; multiplicação de matrizes é associativa.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

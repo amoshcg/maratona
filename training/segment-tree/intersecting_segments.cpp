@@ -1,8 +1,16 @@
+/*
+ * Intersecting Segments — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: 2n números, cada valor aparece duas vezes (um segmento). Para cada segmento, com quantos outros ele se cruza (um ponta dentro e outra fora).
+ *
+ * Ideia: segmentos que têm exatamente uma ponta dentro de [começo, fim]: conta as pontas dentro do intervalo com uma segment tree e desconta duas vezes os segmentos totalmente aninhados (que contam duas pontas).
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define all(x) x.begin(), x.end()
-#define rall(x) x.rbegin(), x.rend()
 #define int long signed int long
 #define endl "\n"
 
@@ -32,7 +40,6 @@ struct segtree{
 	}
 	
 	int count(int l, int r, int x, int lx, int rx){
-        // cout << l << " " << r << " " << x << " " << lx << " " << rx << endl;
 		if(l >= rx || lx >= r) return 0;
 		if(lx >= l && rx <= r) return v[x];
 		int meio=(rx+lx)/2;
@@ -45,7 +52,6 @@ struct segtree{
 };
 
 signed main() {
-    // setIO("outofplace");
     int n;
     cin >> n;
     segtree seg;
@@ -87,22 +93,3 @@ signed main() {
     cout << endl;
     return 0;
 }
- 
-
-
-// if we save the second number 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

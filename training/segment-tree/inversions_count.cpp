@@ -1,3 +1,13 @@
+/*
+ * Inversions — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: dada uma permutação, para cada posição i imprimir quantos elementos antes dela são maiores.
+ *
+ * Ideia: percorrer da esquerda para a direita marcando os valores vistos numa segment tree indexada por valor; a resposta de i é quantos valores marcados são maiores que p_i.
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

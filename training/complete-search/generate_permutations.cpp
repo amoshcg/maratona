@@ -1,3 +1,13 @@
+/*
+ * Gerar permutações — exercício
+ * —
+ *
+ * Problema: listar todas as permutações de {1, ..., n}.
+ *
+ * Ideia: backtracking marcando os números já usados.
+ *
+ * Complexidade: O(n! · n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

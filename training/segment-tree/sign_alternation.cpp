@@ -1,3 +1,13 @@
+/*
+ * Sign alternation — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor com atualizações pontuais e perguntas da soma alternada a_l - a_{l+1} + a_{l+2} - ... em [l, r].
+ *
+ * Ideia: guardar duas segment trees: uma com sinal + nas posições pares e - nas ímpares, outra ao contrário; a pergunta usa a que dá + na posição l.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

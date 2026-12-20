@@ -1,3 +1,13 @@
+/*
+ * Largest Rectangle in Histogram — LeetCode 84
+ * https://leetcode.com/problems/largest-rectangle-in-histogram/
+ *
+ * Problema: mesmo problema do HISTOGRA, no formato do LeetCode (só a classe Solution).
+ *
+ * Ideia: pilha monotônica.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

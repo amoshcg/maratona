@@ -1,9 +1,18 @@
+/*
+ * Segment with the Maximum Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor com atualizações pontuais; depois de cada uma, imprimir a maior soma de um segmento (ou 0 se todas forem negativas).
+ *
+ * Ideia: cada nó guarda soma, melhor prefixo, melhor sufixo e melhor segmento; o melhor segmento de um nó é o melhor de cada filho ou sufixo(esq) + prefixo(dir).
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include<bits/stdc++.h>
 
 using namespace std;
 
 #define int long long
-#define all(x) x.begin(), x.end()
 
 struct segtree{
     vector<vector<int>> max_sums;
@@ -33,12 +42,6 @@ struct segtree{
         return max(max_sums[0][0],0LL);
     }
 };
-
-int nxt(){
-    int x;
-    cin >> x;
-    return x;
-}
 
 signed main(){
     int n, m;

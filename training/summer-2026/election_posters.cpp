@@ -1,9 +1,18 @@
+/*
+ * Election Posters — SPOJ POSTERS
+ * https://www.spoj.com/problems/POSTERS/
+ *
+ * Problema: cartazes colados um por cima do outro num muro, cada um cobrindo um intervalo; quantos cartazes ficam visíveis no fim?
+ *
+ * Ideia: comprimir as coordenadas e pintar os intervalos em ordem numa segment tree com atribuição preguiçosa; no fim contar as cores distintas que sobraram.
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
 
 struct segtree{
     vector<int> v, atualizar;
@@ -27,7 +36,6 @@ struct segtree{
     }
 
     void post(int l, int r, int val, int x, int lx, int rx){
-        // cout << x << " " << lx << " " << rx << endl;
         push(lx, rx, x);
         if(lx >= r || rx <= l) return;
         if(lx >= l && rx <= r){
@@ -64,7 +72,7 @@ struct segtree{
 };
 
 signed main(){
-    fastio;
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
     int t;
     cin >> t;
     while(t--){

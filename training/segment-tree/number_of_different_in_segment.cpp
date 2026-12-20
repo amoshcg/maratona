@@ -1,3 +1,13 @@
+/*
+ * Number of Different on Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor com valores de 1 a 40, com atualizações e perguntas de quantos valores distintos há em [l, r].
+ *
+ * Ideia: cada nó guarda quais dos 40 valores aparecem no seu intervalo (conjunto de bits); juntar dois filhos é um OU.
+ *
+ * Complexidade: O((n + m) · 40 · log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -77,7 +87,6 @@ struct segtree{
         return ans;
     }
 };
-
 
 signed main(){
     int n, q;

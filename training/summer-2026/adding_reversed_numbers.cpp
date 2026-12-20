@@ -1,9 +1,18 @@
+/*
+ * Adding Reversed Numbers — SPOJ ADDREV
+ * https://www.spoj.com/problems/ADDREV/
+ *
+ * Problema: somar dois números escritos ao contrário e imprimir a soma também ao contrário (sem zeros à esquerda).
+ *
+ * Ideia: inverter, somar, inverter de novo.
+ *
+ * Complexidade: O(dígitos)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
 
 int tamanho(int a){
     int i = 1;
@@ -24,7 +33,7 @@ int reverse(int a){
 }
 
 signed main(){
-    fastio;
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
     int t;
     cin >> t;
     while(t--){

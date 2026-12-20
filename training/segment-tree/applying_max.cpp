@@ -1,9 +1,18 @@
+/*
+ * Applying MAX to Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
+ * https://codeforces.com/edu/course/2/lesson/5
+ *
+ * Problema: vetor de zeros; operações: a_i = max(a_i, v) para i em [l, r), e perguntar o valor de a_i.
+ *
+ * Ideia: guardar o max aplicado em cada nó que cobre o intervalo (sem descer); o valor de i é o maior entre os nós do caminho da raiz até a folha.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n';
-
 
 struct segtree{
     int size;

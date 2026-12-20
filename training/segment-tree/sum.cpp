@@ -1,3 +1,13 @@
+/*
+ * Segment Tree for the Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor de n números e m operações: "1 i v" muda a posição i para v; "2 l r" pergunta a soma de [l, r).
+ *
+ * Ideia: segment tree de soma com atualização pontual (versão do curso, índices 0 e intervalos semiabertos).
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include<bits/stdc++.h>
 
 using namespace std;
@@ -8,8 +18,6 @@ using namespace std;
 struct segtree{
     vector<int> sums;
     int tamanho=1;
-
-    // Inicializa a segtree
     void init(int n){
         while(tamanho < n)tamanho*=2;
         sums.assign(2*tamanho,0LL);

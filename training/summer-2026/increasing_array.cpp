@@ -1,9 +1,18 @@
+/*
+ * Increasing Array — CSES 1094
+ * https://cses.fi/problemset/task/1094
+ *
+ * Problema: menor soma de incrementos para deixar o vetor não decrescente.
+ *
+ * Ideia: guloso: se a_i < a_{i-1}, sobe a_i até a_{i-1} e soma a diferença.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
 
 signed main(){
     int n; cin >> n;

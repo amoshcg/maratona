@@ -1,3 +1,13 @@
+/*
+ * Brackets II — fonte não anotada
+ * ?
+ *
+ * Problema: (deduzido do código) dada uma string de 'A', 'B' e 'C', quantas cópias disjuntas de "ABC" como subsequência dá para formar.
+ *
+ * Ideia: guardar as posições de cada letra em pilhas e, do fim para o começo, casar cada C com o B mais à direita antes dele e esse B com o A mais à direita antes dele.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

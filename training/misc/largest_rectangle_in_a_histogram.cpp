@@ -1,3 +1,13 @@
+/*
+ * Largest Rectangle in a Histogram — SPOJ HISTOGRA
+ * https://www.spoj.com/problems/HISTOGRA/
+ *
+ * Problema: histograma com n barras; maior retângulo dentro dele.
+ *
+ * Ideia: pilha monotônica: para cada barra, até onde ela se estende para a esquerda e para a direita antes de achar uma barra menor.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

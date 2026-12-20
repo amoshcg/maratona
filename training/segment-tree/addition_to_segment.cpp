@@ -1,3 +1,14 @@
+/*
+ * Addition to Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor de zeros; operações: somar v em [l, r) e perguntar o valor da posição i.
+ *
+ * Ideia: guardar a soma nos O(log n) nós que cobrem [l, r) (sem descer); o
+ * valor de i é a soma do que está guardado no caminho da raiz até a folha.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

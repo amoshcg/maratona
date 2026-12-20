@@ -1,3 +1,13 @@
+/*
+ * Multiplication and Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
+ * https://codeforces.com/edu/course/2/lesson/5
+ *
+ * Problema: vetor de uns; operações: multiplicar [l, r) por v e perguntar a soma de [l, r), tudo módulo 10^9 + 7.
+ *
+ * Ideia: lazy de multiplicação: cada nó guarda a soma do intervalo e o fator pendente; multiplicar um intervalo inteiro multiplica a soma pelo fator.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -29,8 +39,6 @@ struct segtree{
     }
 
     void add(int l, int r, int val, int x, int lx, int rx){
-
-        // Update and push the changes to its children
         changes[x] = changes[x] % MOD;
         v[x] *= changes[x];
         v[x] = v[x] % MOD;
@@ -46,8 +54,6 @@ struct segtree{
         if(lx >= l && rx <= r){
             v[x] *= val;
             v[x] = v[x] % MOD;
-
-            // I push the changes its children
             if(rx - lx != 1){
                 changes[2*x+1] *= val;
                 changes[2*x+2] *= val;
@@ -71,8 +77,6 @@ struct segtree{
     }
 
     int query(int l, int r, int x, int lx, int rx){
-
-        // Update and push the changes to its children
         changes[x] = changes[x] % MOD;
         v[x] *= changes[x];
         v[x] = v[x] % MOD;
@@ -91,7 +95,6 @@ struct segtree{
 
         int meio = (rx + lx) / 2;
         int ans = (query(l, r, 2*x+1, lx, meio) + query(l, r, 2*x+2, meio, rx)) % MOD;
-        // v[x] = (v[2*x+1] + v[2*x+2]) % MOD;
         return ans;
     }
 
@@ -118,12 +121,6 @@ signed main(){
             cin >> l >> r;
             cout << seg.query(l, r) << endl;
         }
-        // for(int i=0;i<2*seg.size;i++){
-        //     cout << seg.v[i] << " ";
-        // } cout << endl;
-        // for(int i=0;i<2*seg.size;i++){
-        //     cout << seg.changes[i] << " ";
-        // } cout << endl;
     }
     return 0;
 }

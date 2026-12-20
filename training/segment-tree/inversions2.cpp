@@ -1,3 +1,13 @@
+/*
+ * Inversions 2 — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: o contrário do anterior: para cada i é dado quantos elementos antes dele são maiores; reconstruir a permutação.
+ *
+ * Ideia: de trás para frente: o último elemento é o (a_i + 1)-ésimo maior entre os valores ainda livres. Uma segment tree marca os valores livres e acha o k-ésimo.
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 

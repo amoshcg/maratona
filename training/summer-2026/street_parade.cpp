@@ -1,12 +1,21 @@
+/*
+ * Street Parade — SPOJ STPAR
+ * https://www.spoj.com/problems/STPAR/
+ *
+ * Problema: carros chegam numa ordem e há uma rua lateral que funciona como pilha. Dá para deixá-los sair na ordem 1, 2, ..., n? (yes/no)
+ *
+ * Ideia: simular: o próximo esperado sai direto se chegou ou se está no topo da pilha; senão o carro que chegou entra na pilha.
+ *
+ * Complexidade: O(n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define endl '\n'
-#define fastio ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0)
 
 signed main(){
-    fastio;
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
     int n;
     cin >> n;
     while(n != 0){

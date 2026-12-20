@@ -1,3 +1,13 @@
+/*
+ * K-th one — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
+ * https://codeforces.com/edu/course/2/lesson/4
+ *
+ * Problema: vetor de 0 e 1 com operações: inverter a posição i, e achar o índice do k-ésimo 1 (k a partir de 0).
+ *
+ * Ideia: segment tree de contagem de uns; para achar o k-ésimo desce pela árvore: se a esquerda tem mais de k uns vai para a esquerda, senão desconta e vai para a direita.
+ *
+ * Complexidade: O((n + m) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
