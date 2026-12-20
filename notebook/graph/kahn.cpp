@@ -8,7 +8,7 @@
  *        the cycle nodes plus everything reachable from a cycle.
  *        Duplicate edges and self-loops are fine as long as indeg counts them.
  * Time:  O(V + E)
- * Seen:  contests/bapc/2026-prelims/i-irritating-interruption
+ * Seen:  contests/bapc/2026-prelims/i.cpp
  */
 #include <bits/stdc++.h>
 using namespace std;

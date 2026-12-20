@@ -14,17 +14,26 @@ Competitive programming: solutions, training and my algorithm notebook.
 
 Folders are kebab-case (`round-1096-div3`, `brasil-2026`, `2026-prelims`); files use snake_case (`coin_combinations_ii.cpp`, `xor_properties.txt`).
 
-Solutions are usually `a.cpp`, `b.cpp`, ... inside the contest folder. A problem worth reviewing later gets its own folder:
+Contest solutions are `a.cpp`, `b.cpp`, ... inside the contest folder; elsewhere the file is named after the problem. Each solution is a single file: a header comment documenting the problem (in Portuguese), then the solution written to be read.
 
-```
-contests/bapc/2026-prelims/i-irritating-interruption/
-├── README.md      statement, solution idea, mistakes, what to clean
-├── solution.cpp   what I submitted
-├── clean.cpp      the same idea, rewritten cleanly
-└── samples/       1.in, 1.ans, ...
+```cpp
+/*
+ * <Problem name> — <contest or source>
+ * <link to the statement>
+ *
+ * Problema: what is asked, in a few lines.
+ *
+ * Ideia: the key observations and the algorithm.
+ *
+ * Complexidade: O(...)
+ *
+ * Erros: what went wrong on the way (optional).
+ */
+#include <bits/stdc++.h>
+...
 ```
 
-The folder sits where the single file would have been (`i.cpp` → `i-irritating-interruption/`), and the other problems of that contest or module stay as plain files next to it.
+The code is the solution that passed, cleaned up: no debug helpers or unused macros, clear names, short comments where a step isn't obvious. USACO solutions keep the `freopen` line commented so the file can be tested through stdin; uncomment it to submit.
 
 ### USACO Guide
 

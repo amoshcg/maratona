@@ -1,128 +1,53 @@
+/*
+ * Measuring Traffic — USACO 2019 February Bronze
+ * http://www.usaco.org/index.php?page=viewproblem2&cpid=917
+ *
+ * Problema: uma estrada com N trechos. Cada trecho tem uma rampa de entrada
+ * ("on"), de saída ("off") ou nenhuma ("none"), e um sensor que mede o
+ * intervalo [x, y] do fluxo. Achar o menor intervalo possível do fluxo antes
+ * do trecho 1 e depois do trecho N.
+ *
+ * Ideia: simular mantendo o intervalo [a, b], começando sem restrição.
+ *   - "none":  intersecta com o sensor  -> [max(a, x), min(b, y)]
+ *   - "on":    entram de x a y carros   -> [a + x, b + y]
+ *   - "off":   saem de x a y carros     -> [a - y, b - x], e a >= 0
+ * Para "depois do trecho N", anda do início ao fim. Para "antes do trecho 1",
+ * anda do fim ao início com "on" e "off" trocados.
+ *
+ * Complexidade: O(N)
+ *
+ * Erros: começar o intervalo só no primeiro "none" ignora que o fluxo não
+ * pode ficar negativo nas rampas antes dele. Ex.: "none 0 5", "off 3 7",
+ * "on 3 4", "on 0 2" -> antes do trecho 1 é "3 5" (saem pelo menos 3 carros),
+ * não "0 5".
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-// template <typename T, typename U>
-// istream& operator>>(istream& is, pair<T, U>& p) {
-// 	return is >> p.first >> p.second;
-// }
+int main() {
+    // freopen("traffic.in", "r", stdin), freopen("traffic.out", "w", stdout);
 
-// template <typename T>
-// istream& operator>>(istream& is, vector<T>& v) {
-// 	for(auto& elem: v){
-// 		is >> elem;
-// 	}
-// 	return is;
-// }
+    int n;
+    cin >> n;
+    vector<string> tipo(n);
+    vector<int> x(n), y(n);
+    for (int i = 0; i < n; i++) cin >> tipo[i] >> x[i] >> y[i];
 
-// template <typename T, typename U>
-// ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-// 	return os << "{" << p.first << ", " << p.second << "}";
-// }
+    // Antes do trecho 1: de trás para frente, "on" e "off" trocados.
+    int a = -1e9, b = 1e9;
+    for (int i = n - 1; i >= 0; i--) {
+        if (tipo[i] == "none") a = max(a, x[i]), b = min(b, y[i]);
+        if (tipo[i] == "on")   a = max(0, a - y[i]), b -= x[i];
+        if (tipo[i] == "off")  a += x[i], b += y[i];
+    }
+    cout << a << " " << b << "\n";
 
-// template <typename T>
-// concept IterableContainer = requires(T t) {
-//     begin(t);
-//     end(t);
-// } && !is_convertible_v<T, string_view>;
-
-// template<IterableContainer Container>
-// ostream& operator<<(ostream& os, const Container& c) {
-// 	os << "[";
-// 	bool first = true;
-// 	for(const auto& elem : c){
-// 	if(!first) os << ", ";
-//  		os << elem;
-// 		first = false;
-// 	}
-// 	return os << "]";
-// }
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-void setIO(string s){
-    freopen((s + ".in").c_str(), "r", stdin);
-    freopen((s + ".out").c_str(), "w", stdout);
-}
-
-void after(vector<string> &tipo, vector<int> &x, vector<int> &y){
-	int n = tipo.size();
-	bool encontrou = false;
-	int a, b;
-	for(int i = 0; i < n; i++){
-		if(!encontrou && tipo[i] == "none"){
-			a = x[i];
-			b = y[i];
-			encontrou = true;
-			continue;
-		}
-
-		if(tipo[i] == "none"){
-			a = max(a, x[i]);
-			b = min(b, y[i]);
-		}
-
-		if (tipo[i] == "on"){
-			a += x[i];
-			b += y[i];
-		}
-
-		if(tipo[i] == "off") {
-			a -= y[i];
-			b -= x[i];
-			a = max(0LL, a);
-		}
-	}
-	cout << a << " " << b << endl;
-}
-
-void before(vector<string> &tipo, vector<int> &x, vector<int> &y){
-	int n = tipo.size();
-	bool encontrou = false;
-	int a, b;
-	for(int i = n - 1; i >= 0; i--){
-		if(!encontrou && tipo[i] == "none"){
-			a = x[i];
-			b = y[i];
-			encontrou = true;
-			continue;
-		}
-
-		if(tipo[i] == "none"){
-			a = max(a, x[i]);
-			b = min(b, y[i]);
-		}
-
-		if (tipo[i] == "on"){
-			a -= y[i];
-			b -= x[i];
-			a = max(0LL, a);
-		}
-
-		if(tipo[i] == "off") {
-			a += x[i];
-			b += y[i];
-		}
-	}
-	cout << a << " " << b << endl;
-}
-
-signed main(){
-	setIO("traffic");
-	fastio;
-	int n;
-	cin >> n;
-	vector<string> tipo(n);
-	vector<int> x(n);
-	vector<int> y(n);
-
-	for(int i = 0; i < n; i++){
-		cin >> tipo[i] >> x[i] >> y[i];
-	}
-
-	before(tipo, x, y);
-	after(tipo, x, y);
-	return 0;
+    // Depois do trecho N
+    a = -1e9, b = 1e9;
+    for (int i = 0; i < n; i++) {
+        if (tipo[i] == "none") a = max(a, x[i]), b = min(b, y[i]);
+        if (tipo[i] == "on")   a += x[i], b += y[i];
+        if (tipo[i] == "off")  a = max(0, a - y[i]), b -= x[i];
+    }
+    cout << a << " " << b << "\n";
 }
