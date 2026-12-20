@@ -1,38 +1,34 @@
-// Problem: B. Even Modulo Pair
-// Contest: Codeforces - Codeforces Global Round 30 (Div. 1 + Div. 2)
-// URL: https://codeforces.com/contest/2164/problem/B
-// Memory Limit: 256 MB
-// Time Limit: 1000 ms
-// 
-// Powered by CP Editor (https://cpeditor.org)
-
+/*
+ * B — Codeforces Global Round 30
+ * https://codeforces.com/contest/2164/problem/B
+ *
+ * Problema (deduzido do código; o enunciado não pôde ser aberto): dado um
+ * vetor, achar dois elementos a_i e a_j (i < j) em que a_j mod a_i é par e
+ * imprimi-los, ou -1 se não existir.
+ *
+ * Ideia: testar todos os pares i < j e parar no primeiro que serve.
+ *
+ * Complexidade: O(n²) no pior caso por teste
+ */
 #include <bits/stdc++.h>
-
 using namespace std;
 
-void solve(vector<int>v){
-	int n=v.size();
-	for(int i=0;i<n;i++){
-		for(int j=i+1;j<n;j++){
-			if((v[j]%v[i])%2==0){
-				cout << v[i] << " " << v[j] << endl;
-				return;
-			}
-		}			
-	}
-	cout << "-1" << endl;
-}
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<long long> v(n);
+        for (auto& x : v) cin >> x;
 
-signed main(){
-	int t; cin >> t;
-	while(t--){
-		int n;
-		cin >> n;
-		vector<int>v(n);
-		for(int i=0;i<n;i++){
-			cin >> v[i];
-		}
-		solve(v);
+        bool achou = false;
+        for (int i = 0; i < n && !achou; i++)
+            for (int j = i + 1; j < n && !achou; j++)
+                if ((v[j] % v[i]) % 2 == 0) {
+                    cout << v[i] << " " << v[j] << "\n";
+                    achou = true;
+                }
+        if (!achou) cout << -1 << "\n";
     }
-    return 0;
 }

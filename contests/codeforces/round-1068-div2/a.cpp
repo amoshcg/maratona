@@ -1,36 +1,33 @@
+/*
+ * A - Sleeping Through Classes — Codeforces Round 1068 (Div. 2)
+ * https://codeforces.com/contest/2173/problem/A
+ *
+ * Problema: n aulas, '1' = importante. Dá para dormir numa aula se ela não é
+ * importante e não está entre as k aulas logo depois de uma importante.
+ * Quantas aulas dá para dormir?
+ *
+ * Ideia: guardar quantas aulas ainda faltam para "acordado" acabar: ao ver
+ * uma aula importante, fica acordado por ela e pelas k seguintes.
+ *
+ * Complexidade: O(n) por teste
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define all(x) x.begin(), x.end()
-#define rall(x) x.rbegin(), x.rend()
-#define endl '\n'
-#define int long long
-#define ld long double
-#define fastio ios_base::sync_with_stdio(false),cin.tie(NULL),cout.tie(NULL)
-
-
-int nxt(){
-    int x; cin >> x;
-    return x;
-}
-
-signed main(){ 
-    fastio;
+int main() {
     int t;
     cin >> t;
-    while(t--){
+    while (t--) {
         int n, k;
-        cin >> n >> k;
-        int sleeping = 0;
         string s;
-        cin >> s;
-        int ans = 0;
-        for(int i = 0; i < n; i++){
-            if(s[i] == '1') sleeping = k+1;
-            else if (sleeping == 0) ans++;
-            sleeping = max(sleeping-1, (int)0);
+        cin >> n >> k >> s;
+
+        int acordado = 0, ans = 0;  // aulas que ainda precisa ficar acordado
+        for (char c : s) {
+            if (c == '1') acordado = k + 1;
+            else if (acordado == 0) ans++;
+            acordado = max(acordado - 1, 0);
         }
-        cout << ans << endl;
+        cout << ans << "\n";
     }
-    return 0;
 }

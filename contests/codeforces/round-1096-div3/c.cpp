@@ -1,80 +1,41 @@
+/*
+ * C — Codeforces Round 1096 (Div. 3)
+ * https://codeforces.com/contest/2227/problem/C
+ *
+ * Problema (deduzido do código; o enunciado não pôde ser aberto): reordenar
+ * o vetor; o critério tem a ver com produtos divisíveis por 6 (a tentativa
+ * de força bruta que ficou na pasta contava subvetores com produto múltiplo
+ * de 6).
+ *
+ * Ideia (a ordem que a solução imprime): primeiro os múltiplos de 6, depois
+ * os múltiplos de 3 (ímpares), depois os 1, depois o resto dos ímpares e por
+ * último os pares que não são múltiplos de 3.
+ *
+ * Complexidade: O(n) por teste
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-
-signed main(){
-	fastio;
-	int t;
-	cin >> t;
-	while(t--){
-		int n;
-		cin >> n;
-		vector<int> v(n), mod6, mod3, mod2, one, rest;
-		cin >> v;
-		for(int i = 0; i < n; i++){
-			if(v[i] % 6 == 0){
-				mod6.push_back(v[i]);
-			} else if (v[i] % 3 == 0){
-				mod3.push_back(v[i]);
-			} else if (v[i] % 2 == 0){
-				mod2.push_back(v[i]);
-			} else if (v[i] == 1){
-				one.push_back(v[i]);
-			} else {
-				rest.push_back(v[i]);
-			}
-		}
-
-		for(auto o:mod6) cout << o << " ";
-		for(auto o:mod3) cout << o << " ";
-		for(auto o:one) cout << o << " ";
-		for(auto o:rest) cout << o << " ";
-		for(auto o:mod2) cout << o << " ";
-		
-		
-		
-		cout << endl;
-
-		// cout << one << rest << mod2 << mod6 << mod3 << endl;
-	}
-	return 0;
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<long long> mult6, mult3, uns, resto, pares;
+        for (int i = 0; i < n; i++) {
+            long long x;
+            cin >> x;
+            if (x % 6 == 0) mult6.push_back(x);
+            else if (x % 3 == 0) mult3.push_back(x);
+            else if (x % 2 == 0) pares.push_back(x);
+            else if (x == 1) uns.push_back(x);
+            else resto.push_back(x);
+        }
+        for (auto* grupo : {&mult6, &mult3, &uns, &resto, &pares})
+            for (long long x : *grupo) cout << x << " ";
+        cout << "\n";
+    }
 }

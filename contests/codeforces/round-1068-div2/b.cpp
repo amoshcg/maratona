@@ -1,37 +1,39 @@
+/*
+ * B - Niko's Tactical Cards — Codeforces Round 1068 (Div. 2)
+ * https://codeforces.com/contest/2173/problem/B
+ *
+ * Problema: começando com pontuação 0, em cada um dos n turnos escolhe a
+ * carta vermelha (pontuação - a_i) ou a azul (b_i - pontuação). Maximizar a
+ * pontuação final.
+ *
+ * Ideia: guloso não funciona, porque a carta azul inverte o sinal: às vezes
+ * vale a pena estar com a MENOR pontuação possível. Então guarda a maior e a
+ * menor pontuação alcançáveis depois de cada turno; as duas novas saem das
+ * quatro combinações (vermelha/azul aplicada em maior/menor).
+ *
+ * Complexidade: O(n) por teste
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define all(x) x.begin(), x.end()
-#define rall(x) x.rbegin(), x.rend()
-#define endl '\n'
-#define int long long
-#define ld long double
-#define fastio ios_base::sync_with_stdio(false),cin.tie(NULL),cout.tie(NULL)
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
 
-
-int nxt(){
-    int x; cin >> x;
-    return x;
-}
-
-signed main(){ 
-    fastio;
     int t;
     cin >> t;
-    while(t--){
-        int n = nxt();
-        vector<int> a(n);
-        vector<int> b(n);
-        generate(all(a), nxt);
-        generate(all(b), nxt);
-        vector<int> smallest(n+1);
-        vector<int> biggest(n+1);
-        for(int i = 1; i <= n; i++){
-            smallest[i] = min({smallest[i-1] - a[i-1], biggest[i-1] - a[i-1], b[i-1] - smallest[i-1], b[i-1] - biggest[i-1]});
-            biggest[i] = max({smallest[i-1] - a[i-1], biggest[i-1] - a[i-1], b[i-1] - smallest[i-1], b[i-1] - biggest[i-1]});
-            // cout << smallest[i] << " " << biggest[i] << endl;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<long long> a(n), b(n);
+        for (auto& x : a) cin >> x;
+        for (auto& x : b) cin >> x;
+
+        long long maior = 0, menor = 0;
+        for (int i = 0; i < n; i++) {
+            long long opcoes[] = {maior - a[i], menor - a[i], b[i] - maior, b[i] - menor};
+            maior = *max_element(opcoes, opcoes + 4);
+            menor = *min_element(opcoes, opcoes + 4);
         }
-        cout << biggest[n] << endl;
+        cout << maior << "\n";
     }
-    return 0;
 }

@@ -1,66 +1,33 @@
+/*
+ * Problema desconhecido (Codeforces, sem contest anotado)
+ * Link: ?
+ *
+ * Problema (deduzido do código): para cada teste, se todos os números do
+ * vetor são distintos, imprimir o vetor em ordem decrescente; senão, -1.
+ * (Valores até 200.)
+ *
+ * Ideia: contar ocorrências; se alguma repete, -1; senão ordenar ao
+ * contrário.
+ *
+ * Complexidade: O(n log n) por teste
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        cin >> n;
+        vector<int> v(n);
+        for (int& x : v) cin >> x;
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-	begin(t);
-	end(t);
-} && !same_as<T, string> && !same_as<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << " ";
- 		os << elem;
-		first = false;
-	}
-	return os << "";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-
-int main(){
-	fastio;
-	int t;
-	cin >> t;
-	while(t--){
-		int n;
-		cin >> n;
-		vector<int> v(n);
-		cin >> v;
-		vector<int> count(201, 0);
-		bool possible = true;
-		for(int i = 0; i < n; i++){
-			if(count[v[i]] > 0){
-				possible = false;
-			}
-			count[v[i]]++;
-		}
-		if(possible){
-			sort(v.rbegin(), v.rend());
-			cout << v << endl;
-		} else cout << -1 << endl;
-		
-	}
-	return 0;
+        if (set<int>(v.begin(), v.end()).size() != v.size()) {
+            cout << -1 << "\n";
+            continue;
+        }
+        sort(v.rbegin(), v.rend());
+        for (int i = 0; i < n; i++) cout << v[i] << " \n"[i == n - 1];
+    }
 }
