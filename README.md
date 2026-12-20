@@ -34,22 +34,15 @@ Path: `training/usaco/<division>/<module>/`, where `<module>` is the last part o
 https://usaco.guide/bronze/intro-complete  →  training/usaco/bronze/intro-complete/
 ```
 
-A problem goes in the module where the guide lists it, even when it comes from another judge (CSES, Codeforces, ...) or another division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). If the Bronze and Silver versions of a problem are in the same module, keep one solution, since the Silver one also solves Bronze. Problems the guide doesn't list go in the topic folders of `training/`.
+The folder name is copied from the URL as-is, even outside kebab-case (`https://usaco.guide/gold/PURS` → `training/usaco/gold/PURS/`). The divisions are `bronze`, `silver`, `gold` and `plat`.
 
-A problem can be found from more than one folder through symbolic links. The solution file lives once in `training/usaco/`, and every other place gets a relative link to it:
-
-- the guide lists it in more than one module (`bronze/casework/three_logos.cpp` → `../complete-rec/three_logos.cpp`);
-- it also belongs to a topic folder (`training/segment-tree/salary_queries.cpp` → `../usaco/gold/PURS/salary_queries.cpp`).
-
-Editing through any link changes the one real file. To add a link, from the repository root:
+Each problem has **one** solution file, in the module where the guide lists it, even if it comes from another judge or division (Load Balancing Silver is listed in Bronze › Intro to Complete Search). Bronze and Silver versions in the same module share one file, since the Silver solution also solves Bronze. Every other place the problem belongs, another module that lists it or a topic folder of `training/`, gets a relative symbolic link to that file:
 
 ```bash
 ln -sr training/usaco/gold/PURS/salary_queries.cpp training/segment-tree/salary_queries.cpp
 ```
 
-Git stores the link itself, and on GitHub it opens as the path it points to. On Windows, clone with `git clone -c core.symlinks=true` (needs Developer Mode), otherwise links come out as small text files.
-
-The folder name is copied from the URL as-is, even when it breaks the kebab-case rule (`https://usaco.guide/gold/PURS` → `training/usaco/gold/PURS/`). The divisions are `bronze`, `silver`, `gold` and `plat`.
+Problems the guide doesn't list live only in the topic folders. On GitHub a link opens as the path it points to; on Windows, clone with `git clone -c core.symlinks=true` (needs Developer Mode).
 
 ### Testing
 
