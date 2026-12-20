@@ -49,37 +49,35 @@ void file(string s){
 
 signed main(){
 	fastio;
-	// file("balancing");
+	file("balancing");
 	int n;
 	cin >> n;
-	vector<pair<int,int>> coords(n);
-	for(auto& [x, y] : coords){
-		cin >> x >> y;
-	}
+	vector<pair<int,int>> coords_x(n), coords_y;
+	for(auto &[x, y] : coords_x) cin >> x >> y;
+	for(auto &[x,y]:coords_x) coords_y.push_back({y, x});
 
-	sort(coords.begin(), coords.end());
+	sort(coords_x.begin(), coords_x.end());
+	sort(coords_y.begin(), coords_y.end());
 
+	for(auto &[x,y]:coords_y) swap(x, y);
+
+	// cout << coords_x << endl;
+	// cout << coords_y << endl;
+
+	int ans = LLONG_MAX;
 	for(int i = 0; i < n; i++){
-		cout << coords[i].first << " " << coords[i].second << endl;
-	}
-
-	static int ans = LLONG_MAX;
-	for(int i = 0; i < n; i++){
-		int x_fence = coords[i].first + 1;
-		int y_fence = coords[i].second + 1;
+		int x_fence = coords_x[i].first + 1;
 		int q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+		for(auto &[x, y]:coords_x) x < x_fence ? q2++ : q1++;
 
-		for(auto &[x, y]:coords){
-			if(x > x_fence){
-				if(y > y_fence) q1++;
-				else q4++;
-			} else {
-				if(y > y_fence) q2++;
-				else q3++;
-			}
+		for(int j = 0; j < n; j++){
+			int y_fence = coords_y[j].second + 1;
+			if(coords_y[j].first < x_fence) { q3++; q2--; }
+			if(coords_y[j].first > x_fence) { q4++; q1--; }
+			if(j + 1 < n && coords_y[j + 1].second < y_fence) continue;
+			
+			ans = min(ans, max({q1, q2, q3, q4}));
 		}
-		
-		ans = min(ans, max({q1, q2, q3, q4}));
 	}
 
 	cout << ans << endl;
