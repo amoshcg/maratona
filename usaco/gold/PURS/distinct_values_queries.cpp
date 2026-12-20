@@ -1,96 +1,74 @@
+/*
+ * Distinct Values Queries — CSES 1734
+ * https://cses.fi/problemset/task/1734
+ *
+ * Problema: vetor de n números e q perguntas: quantos valores distintos há no
+ * intervalo [a, b]?
+ *
+ * Ideia (offline): ordenar as perguntas pelo fim b e ir colocando os
+ * elementos da esquerda para a direita. Para cada valor, só a ÚLTIMA
+ * ocorrência vista vale 1 na segment tree (a anterior volta para 0). Assim,
+ * a soma de [a, b] conta cada valor uma vez.
+ *
+ * Complexidade: O((n + q) log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
-#define endl '\n'
-
-struct queries{
-    int l, r, pos, res;
-};
-
-bool op(queries first, queries second){
-        return first.r < second.r;
-    }
-
-struct segtree{
+struct SegTree {  // soma, atualização pontual
     int size;
-    vector<int> v;
-
-    void init(int n){
-        int i = 1;
-        while(i < n) i*=2;
-        size = i;
-        v.assign(2*i, 0);
+    vector<int> t;
+    SegTree(int n) {
+        size = 1;
+        while (size < n) size *= 2;
+        t.assign(2 * size, 0);
     }
-
-    void set(int pos, int val, int x, int lx, int rx){
-        if(rx - lx == 1) {v[x] = val; return;}
-        int meio = (rx + lx) / 2;
-        if(pos < meio) set(pos, val, 2*x+1, lx, meio);
-        else set(pos, val, 2*x+2, meio, rx);
-        v[x] = v[2*x+1] + v[2*x+2];
+    void set(int pos, int val, int x, int lx, int rx) {
+        if (rx - lx == 1) {
+            t[x] = val;
+            return;
+        }
+        int meio = (lx + rx) / 2;
+        if (pos < meio) set(pos, val, 2 * x + 1, lx, meio);
+        else set(pos, val, 2 * x + 2, meio, rx);
+        t[x] = t[2 * x + 1] + t[2 * x + 2];
     }
-
-    void set(int pos, int val){
-        set(pos, val, 0, 0, size);
+    int sum(int l, int r, int x, int lx, int rx) {  // [l, r)
+        if (rx <= l || r <= lx) return 0;
+        if (l <= lx && rx <= r) return t[x];
+        int meio = (lx + rx) / 2;
+        return sum(l, r, 2 * x + 1, lx, meio) + sum(l, r, 2 * x + 2, meio, rx);
     }
-
-    int query(int l, int r, int x, int lx, int rx){
-        if(rx <= l || lx >= r) return 0;
-        if(lx >= l && rx <= r) return v[x];
-        int meio = (rx + lx) / 2;
-        return query(l, r, 2*x+1, lx, meio) + query(l, r, 2*x+2, meio, rx);
-    }
-
-    int query(int l, int r){
-        return query(l, r, 0, 0, size);
-    }
+    void set(int pos, int val) { set(pos, val, 0, 0, size); }
+    int sum(int l, int r) { return sum(l, r, 0, 0, size); }
 };
 
-signed main(){
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
+
     int n, q;
     cin >> n >> q;
     vector<int> v(n);
+    for (int& x : v) cin >> x;
 
-    for(int i = 0; i < n; i++){
-        cin >> v[i];
+    vector<array<int, 3>> perguntas(q);  // (b, a, índice original)
+    for (int i = 0; i < q; i++) {
+        cin >> perguntas[i][1] >> perguntas[i][0];
+        perguntas[i][2] = i;
     }
+    sort(perguntas.begin(), perguntas.end());
 
-    vector<queries> qr(q);
-
-    for(int i = 0; i < q; i++){
-        cin >> qr[i].l >> qr[i].r;
-        qr[i].pos = i;
-    }
-
-    sort(qr.begin(), qr.end(), op);
-
-    segtree seg;
-    seg.init(n);
-
-    map<int,int> mp; // para guardar as posicoes anteriores de cada valor
-    int dir = 0;
-    for(int i = 0; i < q; i++){
-
-        // lida com a insercao
-        while(dir < qr[i].r){
-            if(mp.count(v[dir])){
-                seg.set(mp[v[dir]], 0); // remove a posicao anterior
-            }
-            seg.set(dir, 1); // insere na seg a posicao nova
-            mp[v[dir]] = dir; // coloca no map a posicao nova
-            dir++;
-        }
-
-        qr[i].res = seg.query(qr[i].l - 1, qr[i].r);
-
-    }
-
+    SegTree seg(n);
+    map<int, int> ultima;  // última posição de cada valor
     vector<int> ans(q);
-    for(int i = 0; i < q; i++){
-        ans[qr[i].pos] = qr[i].res;
+    int dir = 0;
+    for (auto [b, a, id] : perguntas) {
+        for (; dir < b; dir++) {
+            if (ultima.count(v[dir])) seg.set(ultima[v[dir]], 0);
+            seg.set(dir, 1);
+            ultima[v[dir]] = dir;
+        }
+        ans[id] = seg.sum(a - 1, b);
     }
-
-    for(auto &a:ans) cout << a << endl;
-    return 0;
+    for (int x : ans) cout << x << "\n";
 }

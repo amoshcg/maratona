@@ -1,69 +1,55 @@
+/*
+ * List Removals — CSES 1749
+ * https://cses.fi/problemset/task/1749
+ *
+ * Problema: uma lista de n números e n remoções: cada uma diz a posição
+ * (1-indexada, na lista atual) do elemento a remover. Imprimir os elementos
+ * removidos, em ordem.
+ *
+ * Ideia: segment tree que conta quantos elementos ainda existem em cada
+ * intervalo. Para achar o k-ésimo que sobrou, desce pela árvore: se a metade
+ * esquerda tem pelo menos k, vai para a esquerda; senão vai para a direita
+ * procurando o (k - esquerda)-ésimo. Na folha, marca como removido.
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
-#define endl '\n'
-
-struct segtree{
+struct SegTree {  // quantos elementos ainda existem em cada intervalo
     int size;
-    vector<int> kth;
-    vector<int> val;
-
-    void init(int n){
-        int i = 1;
-        while(i < n) i *= 2;
-        size = i;
-        kth.assign(2*i, 0);
-        val.resize(n);
+    vector<int> cnt;
+    SegTree(int n) {
+        size = 1;
+        while (size < n) size *= 2;
+        cnt.assign(2 * size, 0);
+        for (int i = 0; i < n; i++) cnt[size - 1 + i] = 1;
+        for (int x = size - 2; x >= 0; x--) cnt[x] = cnt[2 * x + 1] + cnt[2 * x + 2];
     }
-
-    void build(int x, int lx, int rx){
-        if(rx - lx == 1){
-            if(lx < val.size()) kth[x] = 1;
-            return;
-        }
-        int meio = (rx + lx) / 2;
-        build(2*x+1, lx, meio);
-        build(2*x+2, meio, rx);
-        kth[x] = kth[2*x+1] + kth[2*x+2];
+    // Remove o k-ésimo elemento que sobrou (k >= 1) e devolve a posição original.
+    int remove_kth(int k, int x, int lx, int rx) {
+        cnt[x]--;
+        if (rx - lx == 1) return lx;
+        int meio = (lx + rx) / 2;
+        if (k <= cnt[2 * x + 1]) return remove_kth(k, 2 * x + 1, lx, meio);
+        return remove_kth(k - cnt[2 * x + 1], 2 * x + 2, meio, rx);
     }
-
-    void build(){
-        build(0, 0, size);
-    }
-
-    int get_kth(int pos, int x, int lx, int rx){
-        if(rx - lx == 1) {
-            kth[x] = 0;
-            return val[lx];
-        }
-        int meio = (rx + lx) / 2;
-        int ans;
-        if(pos <= kth[2*x+1]) ans = get_kth(pos, 2*x+1, lx, meio);
-        else ans = get_kth(pos - kth[2*x+1], 2*x+2, meio, rx);
-        kth[x] = kth[2*x+1] + kth[2*x+2];
-        return ans;
-    }
-
-    int get_kth(int pos){
-        return get_kth(pos, 0, 0, size);
-    }
+    int remove_kth(int k) { return remove_kth(k, 0, 0, size); }
 };
 
-signed main(){
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
+
     int n;
     cin >> n;
-    segtree seg;
-    seg.init(n);
-    seg.build();
-    for(int i = 0; i < n; i++){
-        cin >> seg.val[i];
+    vector<int> lista(n);
+    for (int& x : lista) cin >> x;
+
+    SegTree seg(n);
+    for (int i = 0; i < n; i++) {
+        int k;
+        cin >> k;
+        cout << lista[seg.remove_kth(k)] << " ";
     }
-    for(int i = 0; i < n; i++){
-        int pos;
-        cin >> pos;
-        cout << seg.get_kth(pos) << " ";
-    }
-    cout << endl;
-    return 0;
+    cout << "\n";
 }

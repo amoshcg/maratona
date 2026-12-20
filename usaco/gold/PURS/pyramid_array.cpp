@@ -1,98 +1,77 @@
+/*
+ * Pyramid Array — CSES 1747
+ * https://cses.fi/problemset/task/1747
+ *
+ * Problema: vetor de n números distintos. Com trocas de vizinhos, deixá-lo
+ * em forma de pirâmide (cresce até o máximo e depois decresce). Menor número
+ * de trocas.
+ *
+ * Ideia: pensar nos elementos do menor para o maior: cada um precisa ir para
+ * uma das pontas, passando por todos os MAIORES que estão do lado escolhido.
+ * Então cada elemento custa min(maiores à esquerda, maiores à direita), e as
+ * escolhas não interferem entre si. Contar "maiores à esquerda/direita" com
+ * uma segment tree indexada pelo valor comprimido, varrendo nos dois
+ * sentidos.
+ *
+ * Complexidade: O(n log n)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define int long long
-#define endl '\n'
-
-struct segtree{
+struct SegTree {  // soma, marca pontual
     int size;
-    vector<int> v;
-    void init(int n){
-        int i=1;
-        while(i < n) i *= 2;
-        size = i;
-        v.assign(2*i, 0);
+    vector<int> t;
+    SegTree(int n) {
+        size = 1;
+        while (size < n) size *= 2;
+        t.assign(2 * size, 0);
     }
-
-    void set(int pos, int x, int lx, int rx){
-        if(rx - lx == 1){
-            v[x] = 1;
+    void mark(int pos, int x, int lx, int rx) {
+        if (rx - lx == 1) {
+            t[x] = 1;
             return;
         }
         int meio = (lx + rx) / 2;
-        if(pos < meio) set(pos, 2*x+1, lx, meio);
-        else set(pos, 2*x+2, meio, rx);
-        v[x] = v[2*x+1] + v[2*x+2];
+        if (pos < meio) mark(pos, 2 * x + 1, lx, meio);
+        else mark(pos, 2 * x + 2, meio, rx);
+        t[x] = t[2 * x + 1] + t[2 * x + 2];
     }
-
-    void set(int pos){
-        set(pos, 0, 0, size);
-    }
-
-    int query(int l, int r, int x, int lx, int rx){
-        if(rx <= l || lx >= r) return 0;
-        if(lx >= l && rx <= r) return v[x];
+    int sum(int l, int r, int x, int lx, int rx) {  // [l, r)
+        if (rx <= l || r <= lx) return 0;
+        if (l <= lx && rx <= r) return t[x];
         int meio = (lx + rx) / 2;
-        return query(l, r, 2*x+1, lx, meio) + query(l, r, 2*x+2, meio, rx);
+        return sum(l, r, 2 * x + 1, lx, meio) + sum(l, r, 2 * x + 2, meio, rx);
     }
-
-    int query(int l, int r){
-        return query(l, r, 0, 0, size);
-    }
+    void mark(int pos) { mark(pos, 0, 0, size); }
+    int sum(int l, int r) { return sum(l, r, 0, 0, size); }
 };
 
-signed main(){
+int main() {
+    ios_base::sync_with_stdio(false), cin.tie(nullptr);
+
     int n;
     cin >> n;
-    vector<pair<int,int>> v(n);
+    vector<int> v(n);
+    for (int& x : v) cin >> x;
 
-    for(int i=0;i<n;i++){
-        cin >> v[i].first;
-        v[i].second = i;
+    // rank[i] = posição de v[i] na ordem crescente (0..n-1)
+    vector<int> ordem(n), rank(n);
+    iota(ordem.begin(), ordem.end(), 0);
+    sort(ordem.begin(), ordem.end(), [&](int a, int b) { return v[a] < v[b]; });
+    for (int r = 0; r < n; r++) rank[ordem[r]] = r;
+
+    vector<int> maiores_esq(n), maiores_dir(n);
+    SegTree esq(n), dir(n);
+    for (int i = 0; i < n; i++) {
+        maiores_esq[i] = esq.sum(rank[i], n);
+        esq.mark(rank[i]);
+    }
+    for (int i = n - 1; i >= 0; i--) {
+        maiores_dir[i] = dir.sum(rank[i], n);
+        dir.mark(rank[i]);
     }
 
-    sort(v.begin(), v.end());
-
-    vector<int> aux(n);
-    for(int i=0;i<n;i++){
-        aux[v[i].second] = i;
-    }
-
-    segtree seg;
-    seg.init(n);
-    
-    vector<int> inversions;
-    for(int i=0;i<n;i++){
-        inversions.push_back(seg.query(aux[i],seg.size));
-        seg.set(aux[i]);
-        // for(int i=0;i<seg.size*2;i++){
-        //     cout << seg.v[i] << " ";
-        // }
-        // cout << endl;
-    }
-
-    // for(auto inv:inversions) cout << inv << " ";
-    // cout << endl;
-
-    segtree other;
-    other.init(n);
-
-    vector<int> b(n);
-    for(int i=n-1;i>=0;i--){
-        b[i] = other.query(aux[i], other.size);
-        other.set(aux[i]);
-    }
-
-    // for(auto bb:b) cout << bb << " ";
-    // cout << endl;
-
-    int ans = 0;
-    for(int i=0;i<n;i++){
-        ans += min(b[i], inversions[i]);
-    }
-    cout << ans << endl;
-
-    return 0;
+    long long ans = 0;
+    for (int i = 0; i < n; i++) ans += min(maiores_esq[i], maiores_dir[i]);
+    cout << ans << "\n";
 }
-
-// Mando o valor para a direita ou para a esquerda

@@ -1,74 +1,42 @@
+/*
+ * The Values You Can Make — Codeforces 687C
+ * https://codeforces.com/contest/687/problem/C
+ *
+ * Problema: Pari tem n moedas e escolhe um subconjunto que soma exatamente k
+ * para dar a Arya. Arya pode formar alguns valores x com um subconjunto
+ * dessas k moedas. Listar todos os x que Arya consegue formar para ALGUMA
+ * escolha de Pari.
+ *
+ * Ideia: mochila em duas dimensões. dp[i][j] = dá para escolher moedas com
+ * soma i + j, separadas em um grupo de soma i (o que Arya forma) e outro de
+ * soma j. Cada moeda entra no grupo i, no grupo j ou fica fora. A resposta são
+ * os i com dp[i][k - i].
+ *
+ * Complexidade: O(n · k²)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-	return is >> p.first >> p.second;
-}
+int main() {
+    int n, k;
+    cin >> n >> k;
+    vector<int> moedas(n);
+    for (int& c : moedas) cin >> c;
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-	for(auto& elem: v){
-		is >> elem;
-	}
-	return is;
-}
+    vector<vector<bool>> dp(k + 1, vector<bool>(k + 1, false));
+    dp[0][0] = true;
+    for (int c : moedas)
+        for (int i = k; i >= 0; i--)        // decrescente: cada moeda uma vez
+            for (int j = k - i; j >= 0; j--) {
+                if (i >= c && dp[i - c][j]) dp[i][j] = true;
+                if (j >= c && dp[i][j - c]) dp[i][j] = true;
+            }
 
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-	return os << "{" << p.first << ", " << p.second << "}";
-}
+    vector<int> ans;
+    for (int i = 0; i <= k; i++)
+        if (dp[i][k - i]) ans.push_back(i);
 
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-ostream& operator<<(ostream& os, const Container& c) {
-	os << "[";
-	bool first = true;
-	for(const auto& elem : c){
-	if(!first) os << ", ";
- 		os << elem;
-		first = false;
-	}
-	return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-signed main(){
-	fastio;
-	int n, k;
-	cin >> n >> k;
-	vector<int> coins(n);
-	for(auto &c:coins) cin >> c;
-
-	vector<vector<bool>> dp(k+1, vector<bool>(k+1, false));
-	dp[0][0] = true;
-
-	for(auto &c:coins){
-		for(int i = k; i >= 0; i--) {
-			for(int j = k; j >= 0; j--) {
-            	if(i >= c && dp[i - c][j]) dp[i][j] = true;
-            	if(j >= c && dp[i][j - c]) dp[i][j] = true;
-        	}
-		}
-	}
-
-	vector<int> ans;
-	for(int i = 0; i <= k; i++){
-		if(dp[i][k - i]) ans.push_back(i);
-	}
-
-	cout << ans.size() << endl;
-	for(auto &a:ans) cout << a << " ";
-	cout << endl;
-
-	return 0;
+    cout << ans.size() << "\n";
+    for (int x : ans) cout << x << " ";
+    cout << "\n";
 }

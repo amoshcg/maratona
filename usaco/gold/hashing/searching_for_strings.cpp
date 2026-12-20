@@ -1,88 +1,57 @@
+/*
+ * Searching for Strings — CCC 2020 Senior 3
+ * https://dmoj.ca/problem/ccc20s3
+ *
+ * Problema: dadas a agulha N e o palheiro H, contar quantas substrings
+ * DISTINTAS de H são permutações de N.
+ *
+ * Ideia:
+ *   - Janela deslizante de tamanho |N| em H com a contagem de cada letra: a
+ *     janela é permutação de N quando as 26 contagens batem.
+ *   - Para contar só as distintas, guarda o hash de cada janela que bate num
+ *     set (hash polinomial módulo 2^61 - 1 com base aleatória, para não ser
+ *     quebrado por casos feitos contra uma base fixa).
+ *
+ * Complexidade: O(26 · |H| + |H| log |H|)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define endl '\n'
-
 using ll = long long;
+const ll M = (1LL << 61) - 1;
 
-class StringHash {
-  private:
-	// change M and B if you want
-	static const ll M = (1LL << 61) - 1;
-	static const ll B;
+ll mul(ll a, ll b) { return (__int128)a * b % M; }
 
-	// pow[i] contains B^i % M
-	static vector<ll> pow;
-
-	// p_hash[i] is the hash of the first i characters of the given string
-	vector<ll> p_hash;
-
-	__int128 mul(ll a, ll b) { return (__int128)a * b; }
-	ll mod_mul(ll a, ll b) { return mul(a, b) % M; }
-
-  public:
-	StringHash(const string &s) : p_hash(s.size() + 1) {
-		while (pow.size() < s.size()) { pow.push_back(mod_mul(pow.back(), B)); }
-		p_hash[0] = 0;
-		for (int i = 0; i < s.size(); i++) {
-			p_hash[i + 1] = (mul(p_hash[i], B) + s[i]) % M;
-		}
-	}
-
-	ll get_hash(int start, int end) {
-		ll raw_val = p_hash[end + 1] - mod_mul(p_hash[start], pow[end - start + 1]);
-		return (raw_val + M) % M;
-	}
-};
-
-mt19937 rng((uint32_t)chrono::steady_clock::now().time_since_epoch().count());
-vector<ll> StringHash::pow = {1};
-const ll StringHash::B = uniform_int_distribution<ll>(0, M - 1)(rng);
-
-signed main(){
-    fastio;
-    
-    string n;
-    string h;
-    cin >> n >> h;
-    
-    if (n.size() > h.size()) {
-        cout << 0 << endl;
+int main() {
+    string agulha, palheiro;
+    cin >> agulha >> palheiro;
+    int n = agulha.size(), h = palheiro.size();
+    if (n > h) {
+        cout << 0 << "\n";
         return 0;
     }
-    
-    StringHash sh(h);
-    set<int> st;
 
-    vector<int> amount(26, 0), amount_h(26, 0);
-    for(int i = 0; i < n.size(); i++){
-        amount[n[i] - 'a']++;
+    mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
+    ll base = rng() % (M - 256) + 256;
+
+    // prefixo[i] = hash de palheiro[0..i), potencia[i] = base^i
+    vector<ll> prefixo(h + 1, 0), potencia(h + 1, 1);
+    for (int i = 0; i < h; i++) {
+        prefixo[i + 1] = (mul(prefixo[i], base) + palheiro[i]) % M;
+        potencia[i + 1] = mul(potencia[i], base);
     }
+    auto hash_de = [&](int l, int r) {  // palheiro[l..r)
+        return (prefixo[r] - mul(prefixo[l], potencia[r - l]) + M) % M;
+    };
 
-    for(int i = 0, j = 0; j < h.size(); j++){
-        amount_h[h[j] - 'a']++;
-        
-        if(j - i + 1 < n.size()) continue;
+    array<int, 26> quer{}, janela{};
+    for (char c : agulha) quer[c - 'a']++;
 
-        bool equal = true;
-        for(int x = 0; x < 26; x++){
-            if(amount[x] != amount_h[x]) {
-                equal = false;
-                break; // Small optimization: stop checking if a mismatch is found
-            }
-        }
-
-        if(equal){
-            // Insert the position-independent hash
-            st.insert(sh.get_hash(i, j));
-        }
-        
-        amount_h[h[i] - 'a']--;
-        i++;
+    set<ll> distintas;
+    for (int r = 0; r < h; r++) {
+        janela[palheiro[r] - 'a']++;
+        if (r >= n) janela[palheiro[r - n] - 'a']--;
+        if (r >= n - 1 && janela == quer) distintas.insert(hash_de(r - n + 1, r + 1));
     }
-    
-    cout << st.size() << endl;
-    return 0;
+    cout << distintas.size() << "\n";
 }

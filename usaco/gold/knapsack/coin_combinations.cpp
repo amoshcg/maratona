@@ -1,69 +1,34 @@
+/*
+ * Coin Combinations I — CSES 1635
+ * https://cses.fi/problemset/task/1635
+ *
+ * Problema: com n tipos de moeda (quantidade ilimitada), de quantas formas
+ * ORDENADAS dá para somar x? (2+2+5 e 2+5+2 contam separado.) Módulo 10^9+7.
+ *
+ * Ideia: dp[s] = formas de somar s. A última moeda pode ser qualquer uma:
+ * dp[s] = soma de dp[s - c] para cada moeda c. O laço de fora é a soma, o de
+ * dentro as moedas, assim toda ordem é contada.
+ *
+ * Complexidade: O(n · x)
+ *
+ * Erros: o arquivo tinha o mesmo código do Coin Combinations II (moedas no
+ * laço de fora), que conta só combinações sem ordem.
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-    return is >> p.first >> p.second;
-}
-
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-    for(auto& elem: v){
-        is >> elem;
-    }
-    return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-    return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-
-ostream& operator<<(ostream& os, const Container& c) {
-    os << "[";
-    bool first = true;
-    for(const auto& elem : c){
-    if(!first) os << ", ";
-        os << elem;
-        first = false;
-    }
-    return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
 const int MOD = 1e9 + 7;
 
-signed main(){
-    fastio;
+int main() {
     int n, x;
     cin >> n >> x;
-    vector<int> dp(x+1), coins(n);
-    for(auto &c:coins) cin >> c;
+    vector<int> moedas(n);
+    for (int& c : moedas) cin >> c;
 
-    sort(coins.begin(), coins.end());
-
+    vector<int> dp(x + 1, 0);
     dp[0] = 1;
-    for(int c = 0; c < n; c++){
-        for(int i = 0; i <= x; i++){
-            if(i + coins[c] <= x){
-                dp[i + coins[c]] += dp[i];
-                dp[i + coins[c]] %= MOD;
-            }
-        }
-    }
-
-    cout << dp[x] << endl;
-    return 0;
+    for (int s = 1; s <= x; s++)
+        for (int c : moedas)
+            if (s >= c) dp[s] = (dp[s] + dp[s - c]) % MOD;
+    cout << dp[x] << "\n";
 }

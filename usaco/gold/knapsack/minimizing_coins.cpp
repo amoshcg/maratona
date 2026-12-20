@@ -1,65 +1,30 @@
+/*
+ * Minimizing Coins — CSES 1634
+ * https://cses.fi/problemset/task/1634
+ *
+ * Problema: com n tipos de moeda (quantidade ilimitada), qual o menor número
+ * de moedas que soma exatamente x? Imprimir -1 se for impossível.
+ *
+ * Ideia: dp[s] = menor número de moedas para somar s.
+ * dp[s] = 1 + min(dp[s - c]) sobre as moedas c <= s.
+ *
+ * Complexidade: O(n · x)
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-template <typename T, typename U>
-istream& operator>>(istream& is, pair<T, U>& p) {
-    return is >> p.first >> p.second;
-}
+const int INF = 1e9;
 
-template <typename T>
-istream& operator>>(istream& is, vector<T>& v) {
-    for(auto& elem: v){
-        is >> elem;
-    }
-    return is;
-}
-
-template <typename T, typename U>
-ostream& operator<<(ostream& os, const std::pair<T, U>& p) {
-    return os << "{" << p.first << ", " << p.second << "}";
-}
-
-template <typename T>
-concept IterableContainer = requires(T t) {
-    begin(t);
-    end(t);
-} && !is_convertible_v<T, string_view>;
-
-template<IterableContainer Container>
-
-ostream& operator<<(ostream& os, const Container& c) {
-    os << "[";
-    bool first = true;
-    for(const auto& elem : c){
-    if(!first) os << ", ";
-        os << elem;
-        first = false;
-    }
-    return os << "]";
-}
-
-#define fastio ios_base::sync_with_stdio(false), cin.tie(nullptr);
-#define int long long
-#define ld long double
-#define endl '\n'
-
-const int MAX = 1e18 + 7;
-
-signed main(){
-    fastio;
+int main() {
     int n, x;
     cin >> n >> x;
-    vector<int> dp(x+1, MAX), coins(n);
-    for(auto &c:coins) cin >> c;
+    vector<int> moedas(n);
+    for (int& c : moedas) cin >> c;
 
+    vector<int> dp(x + 1, INF);
     dp[0] = 0;
-    for(int i = 0; i <= x; i++){
-        for(int c = 0; c < n; c++){
-            if(i - coins[c] >= 0) dp[i] = min(dp[i], dp[i - coins[c]] + 1);
-        }
-    }
-
-    if(dp[x] != MAX)cout << dp[x] << endl;
-    else cout << -1 << endl;
-    return 0;
+    for (int s = 1; s <= x; s++)
+        for (int c : moedas)
+            if (s >= c) dp[s] = min(dp[s], dp[s - c] + 1);
+    cout << (dp[x] == INF ? -1 : dp[x]) << "\n";
 }
