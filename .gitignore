@@ -21,3 +21,6 @@ teste.txt
 *.exe
 *.o
 tools/math/.bin/
+
+# Editor settings are personal
+.vscode/
