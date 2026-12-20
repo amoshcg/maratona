@@ -20,7 +20,6 @@ teste.txt
 *.out
 *.exe
 *.o
-tools/math/.bin/
 
 # Editor settings are personal
 .vscode/
