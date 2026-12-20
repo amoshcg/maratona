@@ -1,6 +1,7 @@
 /*
  * List Removals — CSES 1749
  * https://cses.fi/problemset/task/1749
+ * Tags: segment-tree
  *
  * Problema: uma lista de n números e n remoções: cada uma diz a posição
  * (1-indexada, na lista atual) do elemento a remover. Imprimir os elementos

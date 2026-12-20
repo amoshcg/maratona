@@ -1,6 +1,7 @@
 /*
  * D - Integer-duplicated Path — AtCoder Beginner Contest 448
  * https://atcoder.jp/contests/abc448/tasks/abc448_d
+ * Tags: trees, dfs
  *
  * Problema: árvore com N vértices, cada um com um valor A_i. Para cada
  * vértice k, o caminho do vértice 1 até k tem dois vértices com o mesmo

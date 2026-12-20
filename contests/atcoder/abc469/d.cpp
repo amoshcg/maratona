@@ -1,6 +1,7 @@
 /*
  * D - The Big Two — AtCoder Beginner Contest 469
  * https://atcoder.jp/contests/abc469/tasks/abc469_d
+ * Tags: implementation, sets
  *
  * Problema: N jogadores e M torneios; cada torneio tem dois finalistas A e
  * B. Contar os pares x < y tais que todo torneio tem x ou y na final.

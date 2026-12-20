@@ -1,6 +1,7 @@
 /*
  * B - Monocolor — AtCoder Beginner Contest 470
  * https://atcoder.jp/contests/abc470/tasks/abc470_b
+ * Tags: implementation
  *
  * Problema: N bolas com cores de 1 a N. Uma operação repinta uma bola com
  * qualquer cor. Menor número de operações para deixar todas da mesma cor.

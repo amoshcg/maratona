@@ -1,6 +1,7 @@
 /*
  * B - Niko's Tactical Cards — Codeforces Round 1068 (Div. 2)
  * https://codeforces.com/contest/2173/problem/B
+ * Tags: dp
  *
  * Problema: começando com pontuação 0, em cada um dos n turnos escolhe a
  * carta vermelha (pontuação - a_i) ou a azul (b_i - pontuação). Maximizar a

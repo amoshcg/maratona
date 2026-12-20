@@ -1,6 +1,7 @@
 /*
  * D-query — SPOJ DQUERY
  * https://www.spoj.com/problems/DQUERY/
+ * Tags: segment-tree, offline
  *
  * Problema: vetor de n números e q perguntas: quantos valores distintos há no
  * intervalo [i, j]?

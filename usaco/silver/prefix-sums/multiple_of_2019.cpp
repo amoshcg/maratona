@@ -1,6 +1,7 @@
 /*
  * Multiple of 2019 — AtCoder Beginner Contest 164 D
  * https://atcoder.jp/contests/abc164/tasks/abc164_d
+ * Tags: prefix-sums, math
  *
  * Problema: dada uma string de dígitos 1-9 (até 2·10^5), contar os pares
  * (i, j) em que o número formado por s[i..j] é múltiplo de 2019.

@@ -1,6 +1,7 @@
 /*
  * Chessboard and Queens — CSES 1624
  * https://cses.fi/problemset/task/1624
+ * Tags: complete-search, backtracking
  *
  * Problema: num tabuleiro 8×8 com algumas casas proibidas ('*'), de quantas
  * formas dá para colocar 8 rainhas sem que duas se ataquem?

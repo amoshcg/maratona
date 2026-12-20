@@ -1,6 +1,7 @@
 /*
  * C — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: greedy, math
  *
  * Problema (deduzido do código): vetor de n números (podem ser negativos ou
  * zero). Achar o maior produto de um subvetor contíguo, considerando cada

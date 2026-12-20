@@ -1,6 +1,7 @@
 /*
  * Expedition — SPOJ EXPEDI
  * https://www.spoj.com/problems/EXPEDI/
+ * Tags: greedy, priority-queue
  *
  * Problema: um caminhão precisa andar até a cidade com combustível inicial P, parando em postos (distância, litros). Menor número de paradas, ou -1.
  *

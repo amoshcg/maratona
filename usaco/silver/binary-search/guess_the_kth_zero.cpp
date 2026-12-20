@@ -1,6 +1,7 @@
 /*
  * Guess the K-th Zero (Easy Version) — Codeforces 1520F1
  * https://codeforces.com/contest/1520/problem/F1
+ * Tags: binary-search, interactive
  *
  * Problema (interativo): há um vetor escondido de n zeros e uns. Pode
  * perguntar "? l r" (até 20 vezes) e receber a soma de [l, r]. Achar a

@@ -1,6 +1,7 @@
 /*
  * Hamiltonian Flights — CSES 1690
  * https://cses.fi/problemset/task/1690
+ * Tags: dp, bitmask, graphs
  *
  * Problema: n <= 20 cidades e m <= 4·10^5 voos de mão única (pode haver voos
  * repetidos). Contar as rotas da cidade 1 até a cidade n que visitam todas

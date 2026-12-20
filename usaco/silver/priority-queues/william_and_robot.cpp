@@ -1,6 +1,7 @@
 /*
  * William and Robot — UTPC Contest 10-28-22 Div. 2
  * https://codeforces.com/gym/104002/problem/E
+ * Tags: greedy, priority-queue
  *
  * Problema: n (par) números em fila. William e um robô pegam um número cada,
  * alternando, William primeiro. William pega qualquer um; o robô sempre pega

@@ -1,6 +1,7 @@
 /*
  * #(subset sum = K) with Add and Erase — AtCoder Beginner Contest 321 F
  * https://atcoder.jp/contests/abc321/tasks/abc321_f
+ * Tags: dp, knapsack
  *
  * Problema: uma caixa começa vazia. Q operações: "+ x" coloca uma bola com x,
  * "- x" tira uma bola com x. Depois de cada uma, imprimir quantos

@@ -1,6 +1,7 @@
 /*
  * Alternating String — Codeforces 2008E
  * https://codeforces.com/contest/2008/problem/E
+ * Tags: prefix-sums, strings
  *
  * Problema: uma string é alternada se tem tamanho par, todas as posições
  * pares têm a mesma letra e todas as ímpares também. Operações: apagar um

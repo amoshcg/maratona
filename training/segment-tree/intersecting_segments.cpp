@@ -1,6 +1,7 @@
 /*
  * Intersecting Segments — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: 2n números, cada valor aparece duas vezes (um segmento). Para cada segmento, com quantos outros ele se cruza (um ponta dentro e outra fora).
  *

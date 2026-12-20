@@ -1,6 +1,7 @@
 /*
  * A — México 2026, fecha 2 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: dp, strings
  *
  * Problema: envolve uma string s e um número k (com uma DP sobre letras).
  *

@@ -1,6 +1,7 @@
 /*
  * F — Latinoware 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: interactive, binary-search, geometry
  *
  * Problema (interativo, deduzido do código): há um ponto escondido numa
  * caixa a × b × c. Cada pergunta "? x y z" dá um palpite; a resposta 2 quer

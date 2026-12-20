@@ -1,6 +1,7 @@
 /*
  * Edit Distance — CSES 1639
  * https://cses.fi/problemset/task/1639
+ * Tags: dp, strings
  *
  * Problema: menor número de operações (inserir, apagar ou trocar uma letra)
  * para transformar a string a na string b.

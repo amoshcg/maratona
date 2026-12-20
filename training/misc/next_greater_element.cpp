@@ -1,6 +1,7 @@
 /*
  * Next Greater Element I — LeetCode 496
  * https://leetcode.com/problems/next-greater-element-i/
+ * Tags: stack
  *
  * Problema: para cada número de nums1, o próximo maior à direita dele em nums2 (ou -1).
  *

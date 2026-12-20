@@ -1,6 +1,7 @@
 /*
  * Applying MAX to Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
  * https://codeforces.com/edu/course/2/lesson/5
+ * Tags: segment-tree
  *
  * Problema: vetor de zeros; operações: a_i = max(a_i, v) para i em [l, r), e perguntar o valor de a_i.
  *

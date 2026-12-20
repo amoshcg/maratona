@@ -1,6 +1,7 @@
 /*
  * Air Cownditioning II — USACO 2023 January Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=1276
+ * Tags: complete-search, backtracking
  *
  * Problema: N vacas ocupam intervalos de baias [s, t] e cada uma precisa de
  * c unidades de resfriamento em todas as suas baias. Há M <= 10 aparelhos de

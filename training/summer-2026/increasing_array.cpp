@@ -1,6 +1,7 @@
 /*
  * Increasing Array — CSES 1094
  * https://cses.fi/problemset/task/1094
+ * Tags: greedy
  *
  * Problema: menor soma de incrementos para deixar o vetor não decrescente.
  *

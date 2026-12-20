@@ -1,6 +1,7 @@
 /*
  * D — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: math, combinatorics
  *
  * Problema (deduzido do código): para cada teste (n, k), calcular
  * S_k(n) = 1^k + 2^k + ... + n^k módulo 10^9 + 7.

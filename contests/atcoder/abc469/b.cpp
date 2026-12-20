@@ -1,6 +1,7 @@
 /*
  * B - Isolated Seats — AtCoder Beginner Contest 469
  * https://atcoder.jp/contests/abc469/tasks/abc469_b
+ * Tags: implementation
  *
  * Problema: fila de N cadeiras, 'o' ocupada e 'x' vazia. Contar as cadeiras
  * vazias cujos vizinhos também estão vazios (fora da fila conta como vazio).

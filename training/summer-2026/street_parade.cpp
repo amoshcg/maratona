@@ -1,6 +1,7 @@
 /*
  * Street Parade — SPOJ STPAR
  * https://www.spoj.com/problems/STPAR/
+ * Tags: stack, simulation
  *
  * Problema: carros chegam numa ordem e há uma rua lateral que funciona como pilha. Dá para deixá-los sair na ordem 1, 2, ..., n? (yes/no)
  *

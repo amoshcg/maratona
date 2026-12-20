@@ -1,6 +1,7 @@
 /*
  * C — Codeforces Round 1096 (Div. 3)
  * https://codeforces.com/contest/2227/problem/C
+ * Tags: constructive, number-theory
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): reordenar
  * o vetor; o critério tem a ver com produtos divisíveis por 6 (a tentativa

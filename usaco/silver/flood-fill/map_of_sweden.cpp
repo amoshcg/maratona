@@ -1,6 +1,7 @@
 /*
  * Map of Sweden (Sverigekartan) — Kattis
  * https://open.kattis.com/problems/sverigekartan
+ * Tags: flood-fill, grid, dfs
  *
  * Problema: grade R × C (até 500 × 500) de terra '#', água '.' e Estocolmo
  * 'S'. Contar as células de terra ligadas a Estocolmo (4 direções). Depois,

@@ -1,6 +1,7 @@
 /*
  * Earthquakes — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, amortized
  *
  * Problema: células com força; operações: construir um prédio de força h na célula i; terremoto de força p em [l, r) destrói os prédios com força <= p e pergunta quantos foram destruídos.
  *

@@ -1,6 +1,7 @@
 /*
  * Number of Inversions on Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, inversions
  *
  * Problema: vetor com valores de 1 a 40, com atualizações e perguntas do número de inversões em [l, r].
  *

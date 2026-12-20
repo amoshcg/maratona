@@ -1,6 +1,7 @@
 /*
  * Hoofball — USACO 2018 February Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=808
+ * Tags: graphs
  *
  * Problema: N vacas numa reta. Quem recebe a bola passa para a vaca mais
  * próxima (a da esquerda em caso de empate). Qual o menor número de bolas

@@ -1,6 +1,7 @@
 /*
  * F — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: dp, knapsack
  *
  * Problema (deduzido do código): é preciso transportar exatamente x
  * unidades. Há n veículos; o veículo i leva de 1 até cap_i unidades numa

@@ -1,6 +1,7 @@
 /*
  * D - (xx) — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_d
+ * Tags: strings, stack
  *
  * Problema: strings de '(', 'x' e ')'. Pode trocar "(xx)" por "xx" ou "xx"
  * por "(xx)", quantas vezes quiser. Dá para transformar A em B?

@@ -1,6 +1,7 @@
 /*
  * Sign alternation — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: vetor com atualizações pontuais e perguntas da soma alternada a_l - a_{l+1} + a_{l+2} - ... em [l, r].
  *

@@ -1,6 +1,7 @@
 /*
  * Number of Different on Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, bitmask
  *
  * Problema: vetor com valores de 1 a 40, com atualizações e perguntas de quantos valores distintos há em [l, r].
  *

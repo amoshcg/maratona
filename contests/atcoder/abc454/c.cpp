@@ -1,6 +1,7 @@
 /*
  * C - Straw Millionaire — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_c
+ * Tags: graphs, dfs
  *
  * Problema: Takahashi começa com o item 1. O amigo i troca o item A_i pelo
  * item B_i. Quantos tipos de item ele consegue ter (contando o 1)?

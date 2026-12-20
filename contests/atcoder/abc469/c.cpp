@@ -1,6 +1,7 @@
 /*
  * C - Cantrip — AtCoder Beginner Contest 469
  * https://atcoder.jp/contests/abc469/tasks/abc469_c
+ * Tags: prefix-sums, two-pointers
  *
  * Problema: N sacos em fila, cada um "acerto" ('o') ou "erro" ('x'). Para
  * cada k: Takahashi pega os k primeiros sacos e depois, enquanto tiver um

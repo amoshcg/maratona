@@ -1,6 +1,7 @@
 /*
  * Mahmoud and Ehab and the function — Codeforces 862E
  * https://codeforces.com/contest/862/problem/E
+ * Tags: binary-search, prefix-sums, sorting
  *
  * Problema: vetores a (tamanho n) e b (tamanho m >= n). Para cada
  * deslocamento j, f(j) = |sum_i (-1)^i (a_i - b_{i+j})|. Imprimir o menor

@@ -1,6 +1,7 @@
 /*
  * E — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: segment-tree, probability, math
  *
  * Problema (deduzido do código): n pessoas, a pessoa i "acontece" com
  * probabilidade p_i % (independentes). Operações: "1 i x" muda p_i para x;

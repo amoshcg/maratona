@@ -1,6 +1,7 @@
 /*
  * Nested Segments — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: 2n números, cada valor de 1 a n aparece duas vezes (começo e fim de um segmento). Para cada segmento, quantos outros estão dentro dele.
  *

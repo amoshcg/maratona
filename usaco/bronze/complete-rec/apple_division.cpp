@@ -1,6 +1,7 @@
 /*
  * Apple Division — CSES 1623
  * https://cses.fi/problemset/task/1623
+ * Tags: complete-search, backtracking
  *
  * Problema: dividir n <= 20 maçãs (pesos até 10^9) em dois grupos com a menor
  * diferença possível entre os pesos totais.

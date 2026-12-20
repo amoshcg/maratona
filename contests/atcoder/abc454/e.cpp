@@ -1,6 +1,7 @@
 /*
  * E - LRUD Moving — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_e
+ * Tags: constructive, grid
  *
  * Problema: grade N × N com a célula (A, B) bloqueada. Ir de (1, 1) até
  * (N, N) passando por todas as outras células exatamente uma vez. Imprimir

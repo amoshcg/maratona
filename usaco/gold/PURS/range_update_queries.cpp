@@ -1,6 +1,7 @@
 /*
  * Range Update Queries — CSES 1651
  * https://cses.fi/problemset/task/1651
+ * Tags: segment-tree
  *
  * Problema: vetor de n números e q operações: "1 a b u" soma u em todo o
  * intervalo [a, b]; "2 k" pergunta o valor da posição k.

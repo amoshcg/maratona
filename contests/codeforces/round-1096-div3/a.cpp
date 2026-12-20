@@ -1,6 +1,7 @@
 /*
  * A — Codeforces Round 1096 (Div. 3)
  * https://codeforces.com/contest/2227/problem/A
+ * Tags: math
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): dados x e
  * y, a resposta é "No" quando os dois são ímpares e "Yes" caso contrário.

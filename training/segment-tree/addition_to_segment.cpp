@@ -1,6 +1,7 @@
 /*
  * Addition to Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: vetor de zeros; operações: somar v em [l, r) e perguntar o valor da posição i.
  *

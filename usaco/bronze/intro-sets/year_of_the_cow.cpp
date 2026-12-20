@@ -1,6 +1,7 @@
 /*
  * Year of the Cow — USACO 2021 February Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=1107
+ * Tags: graphs, dfs, maps
  *
  * Problema: Bessie nasceu num ano do Boi. Cada uma das N frases diz que uma
  * vaca nasceu no ano "previous"/"next" de um animal do zodíaco (ciclo de 12)

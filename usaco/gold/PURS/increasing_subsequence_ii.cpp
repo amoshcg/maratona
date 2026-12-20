@@ -1,6 +1,7 @@
 /*
  * Increasing Subsequence II — CSES 1748
  * https://cses.fi/problemset/task/1748
+ * Tags: segment-tree, dp, coordinate-compression
  *
  * Problema: contar as subsequências estritamente crescentes (não vazias) de
  * um vetor de n números, módulo 10^9 + 7.

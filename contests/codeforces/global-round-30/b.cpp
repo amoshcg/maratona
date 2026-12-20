@@ -1,6 +1,7 @@
 /*
  * B — Codeforces Global Round 30
  * https://codeforces.com/contest/2164/problem/B
+ * Tags: math, complete-search
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): dado um
  * vetor, achar dois elementos a_i e a_j (i < j) em que a_j mod a_i é par e

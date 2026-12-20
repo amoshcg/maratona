@@ -1,6 +1,7 @@
 /*
  * C - Except and Min — AtCoder Beginner Contest 448
  * https://atcoder.jp/contests/abc448/tasks/abc448_c
+ * Tags: segment-tree
  *
  * Problema: N bolas com valores A_i. Em cada uma das Q perguntas, tira K <= 5
  * bolas da sacola, diz o menor valor que ficou e devolve as bolas.

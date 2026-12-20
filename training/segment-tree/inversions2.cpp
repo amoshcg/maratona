@@ -1,6 +1,7 @@
 /*
  * Inversions 2 — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, inversions
  *
  * Problema: o contrário do anterior: para cada i é dado quantos elementos antes dele são maiores; reconstruir a permutação.
  *

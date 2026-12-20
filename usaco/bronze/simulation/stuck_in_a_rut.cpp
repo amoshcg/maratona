@@ -1,6 +1,7 @@
 /*
  * Stuck in a Rut — USACO 2020 December Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=1061
+ * Tags: simulation, sorting
  *
  * Problema: N vacas andam ao mesmo tempo, para o norte ou para o leste, uma
  * célula por segundo, comendo a grama por onde passam. Uma vaca para quando

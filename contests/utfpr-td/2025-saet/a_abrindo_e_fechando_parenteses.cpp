@@ -1,6 +1,7 @@
 /*
  * A - Abrindo e Fechando Parênteses — UTFPR-TD, SAET 2025
  * Link: ?
+ * Tags: segment-tree, lazy-propagation, brackets
  *
  * Problema (deduzido do código): uma string de n parênteses e q operações:
  * "1 l r" inverte todos os parênteses de [l, r] ('(' <-> ')'); "2 l r"

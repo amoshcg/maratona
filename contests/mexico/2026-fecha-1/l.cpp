@@ -1,6 +1,7 @@
 /*
  * L — México 2026, fecha 1 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: segment-tree, inversions, math
  *
  * Problema (deduzido do código): uma permutação de 1..n e q operações:
  * "1 x" troca as posições x e x+1 (1-indexado); "2 x" pergunta quantas

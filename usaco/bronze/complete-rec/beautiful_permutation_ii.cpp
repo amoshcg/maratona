@@ -1,6 +1,7 @@
 /*
  * Beautiful Permutation II — CSES 3175
  * https://cses.fi/problemset/task/3175
+ * Tags: constructive, backtracking
  *
  * Problema: dado n (até 10^6), achar a permutação de 1..n lexicograficamente
  * menor em que nenhum par de vizinhos difere exatamente 1, ou "NO SOLUTION".

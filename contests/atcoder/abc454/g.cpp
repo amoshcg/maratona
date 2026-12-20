@@ -1,6 +1,7 @@
 /*
  * G - Mode in the Subtree — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_g
+ * Tags: trees
  *
  * Problema: árvore enraizada com N vértices coloridos (gerada a partir de
  * uma semente). Para cada vértice v, m = maior frequência de uma cor na

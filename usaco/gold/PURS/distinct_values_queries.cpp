@@ -1,6 +1,7 @@
 /*
  * Distinct Values Queries — CSES 1734
  * https://cses.fi/problemset/task/1734
+ * Tags: segment-tree, offline
  *
  * Problema: vetor de n números e q perguntas: quantos valores distintos há no
  * intervalo [a, b]?

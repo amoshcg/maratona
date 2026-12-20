@@ -1,6 +1,7 @@
 /*
  * First element at least X — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, binary-search
  *
  * Problema: vetor com atualizações e perguntas: o primeiro índice com valor >= x.
  *

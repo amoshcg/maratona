@@ -1,6 +1,7 @@
 /*
  * Load Balancing — USACO 2016 February Silver (também resolve o Bronze)
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=619  (Silver, N <= 1000)
+ * Tags: complete-search, sorting, sweep
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=617  (Bronze, N <= 100)
  *
  * Problema: N vacas em pontos de coordenadas ímpares. Colocar uma cerca

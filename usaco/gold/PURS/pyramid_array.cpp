@@ -1,6 +1,7 @@
 /*
  * Pyramid Array — CSES 1747
  * https://cses.fi/problemset/task/1747
+ * Tags: segment-tree, inversions, greedy
  *
  * Problema: vetor de n números distintos. Com trocas de vizinhos, deixá-lo
  * em forma de pirâmide (cresce até o máximo e depois decresce). Menor número

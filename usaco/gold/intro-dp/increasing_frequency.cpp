@@ -1,6 +1,7 @@
 /*
  * Increasing Frequency — Codeforces 1082E
  * https://codeforces.com/problemset/problem/1082/E
+ * Tags: dp, greedy
  *
  * Problema: vetor a de n números e um valor c. Pode escolher um segmento
  * [l, r] e um k e somar k a todos os elementos do segmento (uma vez). Qual o

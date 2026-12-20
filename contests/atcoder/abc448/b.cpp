@@ -1,6 +1,7 @@
 /*
  * B - Pepper Addiction — AtCoder Beginner Contest 448
  * https://atcoder.jp/contests/abc448/tasks/abc448_b
+ * Tags: greedy, implementation
  *
  * Problema: M tipos de pimenta, com C_j gramas do tipo j. N pratos: o prato i
  * aceita só pimenta do tipo A_i, até B_i gramas. Qual o máximo de gramas que

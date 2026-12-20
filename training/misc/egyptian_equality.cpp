@@ -1,6 +1,7 @@
 /*
  * Egyptian Equality — fonte não anotada
  * ?
+ * Tags: ?
  *
  * Problema: uma grade de n linhas e 2n-1 colunas; responder um número ou "impossible".
  *

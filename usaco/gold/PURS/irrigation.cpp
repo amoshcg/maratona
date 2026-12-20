@@ -1,6 +1,7 @@
 /*
  * Irrigation — Codeforces 1181D
  * https://codeforces.com/contest/1181/problem/D
+ * Tags: segment-tree, offline
  *
  * Problema: m cidades. Nas n primeiras olimpíadas se sabe qual cidade sediou
  * cada uma. Depois, a sede é sempre a cidade que sediou menos vezes (empate:

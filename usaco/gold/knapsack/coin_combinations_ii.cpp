@@ -1,6 +1,7 @@
 /*
  * Coin Combinations II — CSES 1636
  * https://cses.fi/problemset/task/1636
+ * Tags: dp, knapsack
  *
  * Problema: com n tipos de moeda (quantidade ilimitada), de quantas formas
  * dá para somar x, sem contar a ordem? (2+2+5 e 2+5+2 são a mesma.)

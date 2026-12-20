@@ -1,6 +1,7 @@
 /*
  * What's Next — SPOJ ACPC10A
  * https://www.spoj.com/problems/ACPC10A/
+ * Tags: math
  *
  * Problema: dados três termos de uma progressão aritmética ou geométrica, dizer qual é (AP/GP) e imprimir o próximo termo; para quando vier 0 0 0.
  *

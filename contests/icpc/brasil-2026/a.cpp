@@ -1,6 +1,7 @@
 /*
  * A — ICPC Brasil 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: prefix-sums
  *
  * Problema (deduzido do código): n dias, cada um com c_i ordens de compra e
  * v_i de venda. Cada pergunta dá um dia p: olhando os dias 1..p, imprimir

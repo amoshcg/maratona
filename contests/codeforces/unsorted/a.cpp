@@ -1,6 +1,7 @@
 /*
  * Problema desconhecido (Codeforces, sem contest anotado)
  * Link: ?
+ * Tags: sorting, implementation
  *
  * Problema (deduzido do código): para cada teste, se todos os números do
  * vetor são distintos, imprimir o vetor em ordem decrescente; senão, -1.

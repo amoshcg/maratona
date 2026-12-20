@@ -1,6 +1,7 @@
 /*
  * Longest Common Subsequence — LeetCode 1143
  * https://leetcode.com/problems/longest-common-subsequence/
+ * Tags: dp, strings
  *
  * Problema: tamanho da maior subsequência comum entre duas strings.
  *

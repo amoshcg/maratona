@@ -1,6 +1,7 @@
 /*
  * Three Logos — Codeforces 581D
  * https://codeforces.com/problemset/problem/581/D
+ * Tags: complete-search, geometry
  *
  * Problema: três retângulos (podem girar) devem preencher exatamente um
  * quadrado, sem sobrar nem sobrepor. Imprimir o lado e o desenho com A, B e

@@ -1,6 +1,7 @@
 /*
  * Measuring Traffic — USACO 2019 February Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=917
+ * Tags: simulation
  *
  * Problema: uma estrada com N trechos. Cada trecho tem uma rampa de entrada
  * ("on"), de saída ("off") ou nenhuma ("none"), e um sensor que mede o

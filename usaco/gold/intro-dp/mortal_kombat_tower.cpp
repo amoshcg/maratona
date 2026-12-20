@@ -1,6 +1,7 @@
 /*
  * Mortal Kombat Tower — Codeforces 1418C
  * https://codeforces.com/problemset/problem/1418/C
+ * Tags: dp
  *
  * Problema: n chefes em ordem, alguns difíceis (1) e outros fáceis (0). Você
  * e seu amigo alternam turnos, começando pelo amigo; em cada turno o jogador

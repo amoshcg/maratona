@@ -1,6 +1,7 @@
 /*
  * Minimizing Coins — CSES 1634
  * https://cses.fi/problemset/task/1634
+ * Tags: dp, knapsack
  *
  * Problema: com n tipos de moeda (quantidade ilimitada), qual o menor número
  * de moedas que soma exatamente x? Imprimir -1 se for impossível.

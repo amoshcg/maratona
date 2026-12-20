@@ -1,6 +1,7 @@
 /*
  * Hoof, Paper, Scissors — USACO 2017 January Gold
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=694
+ * Tags: dp
  *
  * Problema: Farmer John joga N rodadas de pedra-papel-tesoura (H, P, S) e
  * você já sabe todas as jogadas dele. Bessie começa com um gesto e pode

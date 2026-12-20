@@ -1,6 +1,7 @@
 /*
  * Gerar subconjuntos — exercício
  * —
+ * Tags: complete-search, backtracking
  *
  * Problema: listar todos os subconjuntos de {1, ..., n}.
  *

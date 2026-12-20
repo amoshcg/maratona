@@ -1,6 +1,7 @@
 /*
  * F — ICPC Brasil 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: math
  *
  * Problema: envolve a função crescente f com f(f(n)) = 3n.
  *

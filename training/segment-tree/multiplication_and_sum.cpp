@@ -1,6 +1,7 @@
 /*
  * Multiplication and Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
  * https://codeforces.com/edu/course/2/lesson/5
+ * Tags: segment-tree, lazy-propagation
  *
  * Problema: vetor de uns; operações: multiplicar [l, r) por v e perguntar a soma de [l, r), tudo módulo 10^9 + 7.
  *

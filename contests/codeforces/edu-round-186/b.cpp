@@ -1,6 +1,7 @@
 /*
  * B — Educational Codeforces Round 186
  * https://codeforces.com/contest/2182/problem/B
+ * Tags: simulation, math
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): há w
  * peças brancas e b pretas. Montar camadas alternando a cor, com tamanhos

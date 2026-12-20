@@ -1,6 +1,7 @@
 /*
  * A - Sleeping Through Classes — Codeforces Round 1068 (Div. 2)
  * https://codeforces.com/contest/2173/problem/A
+ * Tags: implementation
  *
  * Problema: n aulas, '1' = importante. Dá para dormir numa aula se ela não é
  * importante e não está entre as k aulas logo depois de uma importante.

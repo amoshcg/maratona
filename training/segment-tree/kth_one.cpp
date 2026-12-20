@@ -1,6 +1,7 @@
 /*
  * K-th one — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: vetor de 0 e 1 com operações: inverter a posição i, e achar o índice do k-ésimo 1 (k a partir de 0).
  *

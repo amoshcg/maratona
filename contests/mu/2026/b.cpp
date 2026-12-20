@@ -1,6 +1,7 @@
 /*
  * B — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: geometry, simulation
  *
  * Problema (deduzido do código): uma trilha é uma linha poligonal com n
  * pontos. Andando k unidades de distância a partir do primeiro ponto, qual a

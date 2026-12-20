@@ -1,6 +1,7 @@
 /*
  * Largest Rectangle in a Histogram — SPOJ HISTOGRA
  * https://www.spoj.com/problems/HISTOGRA/
+ * Tags: stack
  *
  * Problema: histograma com n barras; maior retângulo dentro dele.
  *

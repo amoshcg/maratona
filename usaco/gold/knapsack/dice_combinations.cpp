@@ -1,6 +1,7 @@
 /*
  * Dice Combinations — CSES 1633
  * https://cses.fi/problemset/task/1633
+ * Tags: dp
  *
  * Problema: de quantas formas dá para obter a soma n jogando um dado (1 a 6)
  * várias vezes? A ordem dos lançamentos importa. Módulo 10^9 + 7.

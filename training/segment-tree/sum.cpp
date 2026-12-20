@@ -1,6 +1,7 @@
 /*
  * Segment Tree for the Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: vetor de n números e m operações: "1 i v" muda a posição i para v; "2 l r" pergunta a soma de [l, r).
  *

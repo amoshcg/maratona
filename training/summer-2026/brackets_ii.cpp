@@ -1,6 +1,7 @@
 /*
  * Brackets II — fonte não anotada
  * ?
+ * Tags: greedy, stack
  *
  * Problema: (deduzido do código) dada uma string de 'A', 'B' e 'C', quantas cópias disjuntas de "ABC" como subsequência dá para formar.
  *

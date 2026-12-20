@@ -1,6 +1,7 @@
 /*
  * B — Codeforces Round 1096 (Div. 3)
  * https://codeforces.com/contest/2227/problem/B
+ * Tags: strings, implementation
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): dada uma
  * string de parênteses, a resposta é "Yes" quando ela tem tantos '(' quanto

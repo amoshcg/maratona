@@ -1,6 +1,7 @@
 /*
  * Searching for Strings — CCC 2020 Senior 3
  * https://dmoj.ca/problem/ccc20s3
+ * Tags: strings, hashing, two-pointers
  *
  * Problema: dadas a agulha N e o palheiro H, contar quantas substrings
  * DISTINTAS de H são permutações de N.

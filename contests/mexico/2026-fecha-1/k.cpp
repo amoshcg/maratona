@@ -1,6 +1,7 @@
 /*
  * K — México 2026, fecha 1 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: geometry
  *
  * Problema: envolve um ponto e n discos no plano.
  *

@@ -1,6 +1,7 @@
 /*
  * Dynamic Range Sum Queries — CSES 1648
  * https://cses.fi/problemset/task/1648
+ * Tags: segment-tree
  *
  * Problema: vetor de n números e q operações: "1 k u" muda a posição k para
  * u; "2 a b" pergunta a soma de [a, b].

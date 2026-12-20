@@ -1,6 +1,7 @@
 /*
  * Bovine Genomics — USACO 2017 US Open Bronze
  * http://www.usaco.org/index.php?page=viewproblem2&cpid=736
+ * Tags: complete-search, sets
  *
  * Problema: N vacas com manchas e N sem, cada uma com um genoma de M letras.
  * Contar os conjuntos de 3 posições distintas que bastam para separar os dois

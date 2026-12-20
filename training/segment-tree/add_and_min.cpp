@@ -1,6 +1,7 @@
 /*
  * Addition and Minimum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
  * https://codeforces.com/edu/course/2/lesson/5
+ * Tags: segment-tree, lazy-propagation
  *
  * Problema: operações: somar v em [l, r) e perguntar o mínimo de [l, r).
  *

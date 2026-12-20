@@ -1,6 +1,7 @@
 /*
  * A - New Year String — Educational Codeforces Round 186
  * https://codeforces.com/contest/2182/problem/A
+ * Tags: strings, implementation
  *
  * Problema (completado com o código): dada uma string de dígitos, qual o
  * menor número de trocas de caractere para que ela contenha "2026" e não

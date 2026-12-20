@@ -1,6 +1,7 @@
 /*
  * Creating Strings — CSES 1622
  * https://cses.fi/problemset/task/1622
+ * Tags: complete-search, backtracking
  *
  * Problema: dada uma string de até 8 letras, imprimir quantas strings
  * diferentes dá para formar reordenando as letras e depois todas elas em

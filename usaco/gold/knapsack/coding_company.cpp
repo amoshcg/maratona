@@ -1,6 +1,7 @@
 /*
  * Coding Company — CSES 1665
  * https://cses.fi/problemset/task/1665
+ * Tags: dp
  *
  * Problema: dividir n programadores (cada um com uma habilidade t_i) em
  * equipes. A penalidade de uma equipe é (maior habilidade - menor). Contar as

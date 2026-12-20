@@ -1,6 +1,7 @@
 /*
  * G — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: graphs, shortest-paths
  *
  * Problema (deduzido do código): grafo com pesos e dois vértices especiais,
  * "main" e "ic". Para cada consulta x, imprimir

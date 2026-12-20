@@ -1,6 +1,7 @@
 /*
  * D — ICPC Brasil 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: implementation, matrix
  *
  * Problema: envolve uma matriz n × m e suas rotações e espelhamentos.
  *

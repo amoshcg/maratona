@@ -1,6 +1,7 @@
 /*
  * C - Inc, Dec, Xor — AtCoder Beginner Contest 470
  * https://atcoder.jp/contests/abc470/tasks/abc470_c
+ * Tags: implementation, amortized
  *
  * Problema: vetor A de N zeros e Q operações: "1 x" soma 1 em A_x; "2"
  * subtrai 1 de todo A_i >= 1. Depois de cada operação, imprimir o XOR de A.

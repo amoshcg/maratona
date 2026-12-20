@@ -1,6 +1,7 @@
 /*
  * Segment with the Maximum Sum — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree
  *
  * Problema: vetor com atualizações pontuais; depois de cada uma, imprimir a maior soma de um segmento (ou 0 se todas forem negativas).
  *

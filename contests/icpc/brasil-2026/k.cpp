@@ -1,6 +1,7 @@
 /*
  * K — ICPC Brasil 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: greedy, math
  *
  * Problema (deduzido do código): n grupos com c_i itens cada e um limite
  * k_i por grupo. Se algum k_i > c_i, é impossível (-1). Senão, a resposta é

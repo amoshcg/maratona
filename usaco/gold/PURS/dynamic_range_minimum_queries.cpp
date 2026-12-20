@@ -1,6 +1,7 @@
 /*
  * Dynamic Range Minimum Queries — CSES 1649
  * https://cses.fi/problemset/task/1649
+ * Tags: segment-tree
  *
  * Problema: vetor de n números e q operações: "1 k u" muda a posição k para
  * u; "2 a b" pergunta o mínimo de [a, b].

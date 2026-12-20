@@ -1,6 +1,7 @@
 /*
  * C - Kanade's Perfect Multiples — Codeforces Round 1068 (Div. 2)
  * https://codeforces.com/contest/2173/problem/C
+ * Tags: math, number-theory, greedy
  *
  * Problema (completado com o código): dado um conjunto A e um limite k,
  * escolher o menor conjunto B contido em A tal que, para cada b de B, todos

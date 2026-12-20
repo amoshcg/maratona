@@ -1,6 +1,7 @@
 /*
  * Election Posters — SPOJ POSTERS
  * https://www.spoj.com/problems/POSTERS/
+ * Tags: segment-tree, lazy-propagation, coordinate-compression
  *
  * Problema: cartazes colados um por cima do outro num muro, cada um cobrindo um intervalo; quantos cartazes ficam visíveis no fim?
  *

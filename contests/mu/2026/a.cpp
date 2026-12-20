@@ -1,6 +1,7 @@
 /*
  * A — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: strings, binary-search, sorting
  *
  * Problema (deduzido do código): n palavras e q consultas; para cada
  * consulta p, quantas palavras começam com o prefixo p?

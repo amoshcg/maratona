@@ -1,6 +1,7 @@
 /*
  * J — competição alemã (fonte ainda não identificada)
  * Link: ?
+ * Tags: strings, constructive
  *
  * Problema (deduzido do código): problema de duas execuções. Na primeira
  * ("Encode") recebe uma string binária s de tamanho n e devolve outra string

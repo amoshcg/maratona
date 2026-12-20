@@ -1,6 +1,7 @@
 /*
  * The Values You Can Make — Codeforces 687C
  * https://codeforces.com/contest/687/problem/C
+ * Tags: dp, knapsack
  *
  * Problema: Pari tem n moedas e escolhe um subconjunto que soma exatamente k
  * para dar a Arya. Arya pode formar alguns valores x com um subconjunto

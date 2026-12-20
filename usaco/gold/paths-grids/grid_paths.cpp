@@ -1,6 +1,7 @@
 /*
  * Grid Paths — CSES 1638
  * https://cses.fi/problemset/task/1638
+ * Tags: dp, grid
  *
  * Problema: grade n × n com armadilhas '*'. Contar os caminhos do canto
  * superior esquerdo ao inferior direito andando só para a direita ou para

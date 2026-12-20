@@ -1,6 +1,7 @@
 /*
  * Mega Inversions — Kattis
  * https://open.kattis.com/problems/megainversions
+ * Tags: segment-tree, inversions
  *
  * Problema: dada uma permutação de 1..n, contar as triplas i < j < k com
  * a_i > a_j > a_k.

@@ -1,6 +1,7 @@
 /*
  * H — MU 2026 (fonte exata ainda não identificada)
  * Link: ?
+ * Tags: segment-tree, strings
  *
  * Problema (deduzido do código): uma string binária de tamanho n e q
  * atualizações (muda a posição i para 0 ou 1). Depois de cada uma, quantas

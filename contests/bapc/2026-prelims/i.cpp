@@ -1,6 +1,7 @@
 /*
  * I - Irritating Interruption I — BAPC Preliminaries 2026
  * https://codeforces.com/gym/106730/problem/I
+ * Tags: graphs, topological-sort, grid
  *
  * Problema: grade w × h com k setas (cada uma é um caminho que termina numa
  * ponta virada para U, D, L ou R). Uma seta só pode ser removida quando

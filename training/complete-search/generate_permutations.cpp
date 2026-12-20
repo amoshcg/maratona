@@ -1,6 +1,7 @@
 /*
  * Gerar permutações — exercício
  * —
+ * Tags: complete-search, backtracking
  *
  * Problema: listar todas as permutações de {1, ..., n}.
  *

@@ -1,6 +1,7 @@
 /*
  * Brackets — SPOJ BRCKTS
  * https://www.spoj.com/problems/BRCKTS/
+ * Tags: segment-tree, brackets
  *
  * Problema: 10 testes; cada um tem uma palavra de parênteses e operações: trocar o parêntese da posição k, ou perguntar se a palavra inteira está bem formada.
  *

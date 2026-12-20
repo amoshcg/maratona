@@ -1,6 +1,7 @@
 /*
  * Frog 1 — AtCoder Educational DP Contest A
  * https://atcoder.jp/contests/dp/tasks/dp_a
+ * Tags: dp
  *
  * Problema: N pedras com alturas h_i. Um sapo na pedra 1 pula para i + 1 ou
  * i + 2, pagando |h_i - h_j|. Menor custo para chegar na pedra N.

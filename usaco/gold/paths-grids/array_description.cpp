@@ -1,6 +1,7 @@
 /*
  * Array Description — CSES 1746
  * https://cses.fi/problemset/task/1746
+ * Tags: dp
  *
  * Problema: um vetor de n valores entre 1 e m, em que vizinhos diferem no
  * máximo 1. Alguns valores foram apagados (0). De quantas formas dá para

@@ -1,6 +1,7 @@
 /*
  * A - Closed interval — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_a
+ * Tags: math
  *
  * Problema: quantos inteiros existem em [L, R]?
  *

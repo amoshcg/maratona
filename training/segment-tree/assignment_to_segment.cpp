@@ -1,6 +1,7 @@
 /*
  * Assignment to Segment — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 2
  * https://codeforces.com/edu/course/2/lesson/5
+ * Tags: segment-tree, lazy-propagation
  *
  * Problema: vetor de zeros; operações: atribuir v a todo [l, r) e perguntar o valor de a_i.
  *

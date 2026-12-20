@@ -1,6 +1,7 @@
 /*
  * Cryptography — Curso EDU do Codeforces (ITMO Academy), Segment Tree parte 1
  * https://codeforces.com/edu/course/2/lesson/4
+ * Tags: segment-tree, matrix
  *
  * Problema: n matrizes 2×2 e perguntas: o produto das matrizes de [l, r] (módulo r).
  *

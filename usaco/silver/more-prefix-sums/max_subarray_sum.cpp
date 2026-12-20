@@ -1,6 +1,7 @@
 /*
  * Maximum Subarray Sum — CSES 1643
  * https://cses.fi/problemset/task/1643
+ * Tags: dp, prefix-sums
  *
  * Problema: dado um vetor de n inteiros (podem ser negativos), achar a maior
  * soma de um subvetor contíguo não vazio.

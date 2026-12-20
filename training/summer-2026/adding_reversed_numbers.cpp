@@ -1,6 +1,7 @@
 /*
  * Adding Reversed Numbers — SPOJ ADDREV
  * https://www.spoj.com/problems/ADDREV/
+ * Tags: implementation
  *
  * Problema: somar dois números escritos ao contrário e imprimir a soma também ao contrário (sem zeros à esquerda).
  *

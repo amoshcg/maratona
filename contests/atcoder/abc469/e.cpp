@@ -1,6 +1,7 @@
 /*
  * E - Pro Exam Eligibility — AtCoder Beginner Contest 469
  * https://atcoder.jp/contests/abc469/tasks/abc469_e
+ * Tags: binary-search, prefix-sums, two-pointers
  *
  * Problema: string de 'o' e 'x' com pelo menos K 'o'. Escolher uma substring
  * com pelo menos K 'o' que maximize a fração de 'o'. Erro aceito: 10^-6.

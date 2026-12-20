@@ -1,6 +1,7 @@
 /*
  * A - Train Car — AtCoder Beginner Contest 469
  * https://atcoder.jp/contests/abc469/tasks/abc469_a
+ * Tags: math
  *
  * Problema: um trem tem N vagões. O vagão que é o K-ésimo a partir da frente
  * é o quantos a partir de trás?

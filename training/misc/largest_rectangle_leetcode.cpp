@@ -1,6 +1,7 @@
 /*
  * Largest Rectangle in Histogram — LeetCode 84
  * https://leetcode.com/problems/largest-rectangle-in-histogram/
+ * Tags: stack
  *
  * Problema: mesmo problema do HISTOGRA, no formato do LeetCode (só a classe Solution).
  *

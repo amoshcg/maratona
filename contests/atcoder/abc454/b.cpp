@@ -1,6 +1,7 @@
 /*
  * B - Mapping — AtCoder Beginner Contest 454
  * https://atcoder.jp/contests/abc454/tasks/abc454_b
+ * Tags: implementation
  *
  * Problema: N pessoas e M tipos de roupa; a pessoa i veste o tipo F_i.
  * Responder Yes/No: (1) todas vestem tipos diferentes? (2) todo tipo é usado

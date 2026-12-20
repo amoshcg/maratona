@@ -1,6 +1,7 @@
 /*
  * Cutting Tofu — fonte não anotada
  * ?
+ * Tags: binary-search, math
  *
  * Problema: (deduzido do código) um bloco a × b × c e um k; achar a maior fração p/q tal que dá para cortar pelo menos k pedaços de lado p/q (resposta como fração irredutível).
  *

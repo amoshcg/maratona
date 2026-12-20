@@ -1,6 +1,7 @@
 /*
  * C — Educational Codeforces Round 186
  * https://codeforces.com/contest/2182/problem/C
+ * Tags: complete-search
  *
  * Problema (deduzido do código; o enunciado não pôde ser aberto): três
  * vetores a, b, c de tamanho n. Contar as escolhas de deslocamentos

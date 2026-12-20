@@ -1,6 +1,7 @@
 /*
  * A - chmin — AtCoder Beginner Contest 448
  * https://atcoder.jp/contests/abc448/tasks/abc448_a
+ * Tags: implementation
  *
  * Problema: dado X e a sequência A, para cada A_i em ordem: se A_i < X,
  * faz X = A_i e imprime 1; senão imprime 0.
