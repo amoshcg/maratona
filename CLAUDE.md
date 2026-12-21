@@ -9,6 +9,16 @@ Every solution file has a `Tags:` line right after the link, with topics from th
 - When adding or solving any problem, give it tags and add/update its row in `PROBLEMS.md` (the "By tag" list and the "All problems" table).
 - When the owner asks for a problem by category, not necessarily unsolved ("puxa uma de segment tree", "quero revisar dp"), use `PROBLEMS.md`: unsolved ones are for solving (follow the upsolving rules below); solved ones are for review, so show the file (statement, idea and code) when asked.
 
+## Link to the study notes (amoshcg/estudos)
+
+The owner's theory notes live in [amoshcg/estudos](https://github.com/amoshcg/estudos): one note per USACO Guide module in `algorithms/<division>/<module>.md`, and math topics in `math/<topic>.md`. Each note has a `## Problemas` section listing the problems of that topic, with a link to the file here.
+
+Whenever a problem is added here, solved, or marked unsolved:
+
+1. Find its note in `estudos`: for `usaco/<division>/<module>/` files it is `algorithms/<division>/<module>.md` (also every other module the problem is linked into); for other problems, the note of the module that matches its main tag, if one clearly fits. Skip if none fits.
+2. In that note's `## Problemas`, add or update the line `- [<name>](https://github.com/amoshcg/maratona/blob/main/<path>)`, ending with ` — **pendente**` while it is unsolved. Remove the `_Nenhum ainda._` placeholder if present.
+3. Commit in `estudos` too (`problemas: <name>`) and push to `main`. Attach and clone `amoshcg/estudos` if it is not in the session.
+
 ## Upsolving
 
 [UPSOLVE.md](UPSOLVE.md) lists every problem the owner still has to solve, each with an ID (`U01`, `U02`, ...), a link, the file (if one exists), topic tags and a status. Files of unsolved problems carry the same ID in the header: `Status: NÃO RESOLVIDO [Uxx]`.
