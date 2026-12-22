@@ -32,7 +32,7 @@ Status: `pendente` (not solved), `não verificado` (solution exists but was neve
 | U20 | Measuring Traffic — USACO 2019 February Bronze | [link](http://www.usaco.org/index.php?page=viewproblem2&cpid=917) | `usaco/bronze/simulation/measuring_traffic.cpp` | simulation | pendente |
 | U21 | Irrigation — Codeforces 1181D | [link](https://codeforces.com/contest/1181/problem/D) | `usaco/gold/PURS/irrigation.cpp` | segment-tree, offline | pendente |
 | U22 | Salary Queries — CSES 1144 | [link](https://cses.fi/problemset/task/1144) | `usaco/gold/PURS/salary_queries.cpp` | segment-tree, coordinate-compression | pendente |
-| U23 | Hamiltonian Flights — CSES 1690 | [link](https://cses.fi/problemset/task/1690) | `usaco/gold/dp-bitmasks/hamiltonian_flights.cpp` | dp, bitmask, graphs | pendente |
+| U23 | Hamiltonian Flights — CSES 1690 | [link](https://cses.fi/problemset/task/1690) | `usaco/gold/dp-bitmasks/hamiltonian_flights.cpp` | dp, bitmask, graphs | resolvido |
 | U24 | Finding Periods — CSES 1733 | [link](https://cses.fi/problemset/task/1733) | `usaco/gold/hashing/finding_periods.cpp` | strings, hashing | pendente |
 | U25 | Hoof, Paper, Scissors — USACO 2017 January Gold | [link](http://www.usaco.org/index.php?page=viewproblem2&cpid=694) | `usaco/gold/intro-dp/hoof_paper_scissors.cpp` | dp | pendente |
 | U26 | Coding Company — CSES 1665 | [link](https://cses.fi/problemset/task/1665) | `usaco/gold/knapsack/coding_company.cpp` | dp | pendente |
