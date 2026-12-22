@@ -1,12 +1,11 @@
 # Maratona
 
-Competitive programming: solutions, training and my algorithm notebook.
+Competitive programming: solutions and training. Theory notes, the algorithm notebook and implementation exercises are in [estudos](https://github.com/amoshcg/estudos).
 
 ## Layout
 
 | Folder | What goes there |
 |---|---|
-| `notebook/` | Algorithm library to print for contests (see [notebook/README.md](notebook/README.md)) |
 | `contests/` | One folder per contest: `contests/<judge-or-event>/<edition>/` |
 | `usaco/` | USACO Guide problems, by division and module (see below) |
 | `cses/` | CSES Problem Set |

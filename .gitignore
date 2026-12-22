@@ -12,9 +12,6 @@
 /cses/**
 !/cses/**/
 !/cses/**/*.*
-/notebook/**
-!/notebook/**/
-!/notebook/**/*.*
 
 # Compiled programs (after the rules above so they win)
 *.out

@@ -17,7 +17,10 @@ Whenever a problem is added here, solved, or marked unsolved:
 
 1. Find its note in `estudos`: for `usaco/<division>/<module>/` files it is `algorithms/<division>/<module>.md` (also every other module the problem is linked into); for other problems, the note of the module that matches its main tag, if one clearly fits. Skip if none fits.
 2. In that note's `## Problemas`, add or update the line `- [<name>](https://github.com/amoshcg/maratona/blob/main/<path>)`, ending with ` — **pendente**` while it is unsolved. Remove the `_Nenhum ainda._` placeholder if present.
-3. Commit in `estudos` too (`problemas: <name>`) and push to `main`. Attach and clone `amoshcg/estudos` if it is not in the session.
+3. If the solution uses an algorithm from the notebook (`estudos/notebook/`), add `maratona/<path>` to that file's `Seen:` line.
+4. Commit in `estudos` too (`problemas: <name>`) and push to `main`. Attach and clone `amoshcg/estudos` if it is not in the session.
+
+The notebook and implementation exercises without a judge live in `estudos`, not here.
 
 ## Upsolving
 
