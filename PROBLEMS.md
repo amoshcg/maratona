@@ -159,7 +159,7 @@ Unsolved problems keep their upsolve ID from [UPSOLVE.md](UPSOLVE.md).
 | [Pyramid Array — CSES 1747](https://cses.fi/problemset/task/1747) | segment-tree, inversions, greedy | resolvido | `usaco/gold/PURS/pyramid_array.cpp` |
 | [Range Update Queries — CSES 1651](https://cses.fi/problemset/task/1651) | segment-tree | resolvido | `usaco/gold/PURS/range_update_queries.cpp` |
 | [Salary Queries — CSES 1144](https://cses.fi/problemset/task/1144) | segment-tree, coordinate-compression | pendente U22 | `usaco/gold/PURS/salary_queries.cpp` |
-| [Hamiltonian Flights — CSES 1690](https://cses.fi/problemset/task/1690) | dp, bitmask, graphs | pendente U23 | `usaco/gold/dp-bitmasks/hamiltonian_flights.cpp` |
+| [Hamiltonian Flights — CSES 1690](https://cses.fi/problemset/task/1690) | dp, bitmask, graphs | resolvido | `usaco/gold/dp-bitmasks/hamiltonian_flights.cpp` |
 | [Finding Periods — CSES 1733](https://cses.fi/problemset/task/1733) | strings, hashing | pendente U24 | `usaco/gold/hashing/finding_periods.cpp` |
 | [Searching for Strings — CCC 2020 Senior 3](https://dmoj.ca/problem/ccc20s3) | strings, hashing, two-pointers | resolvido | `usaco/gold/hashing/searching_for_strings.cpp` |
 | [Frog 1 — AtCoder Educational DP Contest A](https://atcoder.jp/contests/dp/tasks/dp_a) | dp | resolvido | `usaco/gold/intro-dp/frog.cpp` |
